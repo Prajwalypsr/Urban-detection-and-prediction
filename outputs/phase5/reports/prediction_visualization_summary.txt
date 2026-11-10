@@ -1,0 +1,33 @@
+============================================================================
+PHASE 5 — STEP 5.5: PREDICTION VISUALIZATION & UNCERTAINTY AUDIT REPORT
+============================================================================
+
+Study Area:                 Bengaluru Urban District (EPSG:32643)
+Common Valid Footprint:     2,449,086 pixels (2,204.1774 km²)
+Probability Raster Range:   [0.000015, 0.999994] (Strictly bounded in [0, 1])
+Mean Probability:           0.4612 (Median: 0.3432, Std: 0.4241)
+
+----------------------------------------------------------------------------
+THRESHOLD-SENSITIVE DECISION INTERVALS
+----------------------------------------------------------------------------
+[Consistently Non-urban] (P < 0.35):
+  • Pixels:                 1,229,741 px
+  • Ground Area:            1,106.77 km² (50.21% of district)
+  • Technical Definition:   High model confidence for non-urban preservation across both scenarios.
+
+[Threshold-Sensitive Interval] (0.35 <= P < 0.50):
+  • Pixels:                 102,579 px
+  • Ground Area:            92.32 km² (4.19% of district)
+  • Technical Definition:   Threshold-sensitive decision boundary; classified as urban under 0.35 but non-urban under 0.50.
+
+[Consistently Urban] (P >= 0.50):
+  • Pixels:                 1,116,766 px
+  • Ground Area:            1,005.09 km² (45.60% of district)
+  • Technical Definition:   High model confidence for urban presence across both scenarios.
+
+----------------------------------------------------------------------------
+RECONCILIATION SUMMARY WITH PREVIOUS STEPS:
+  • Consistently Urban (P >= 0.50):       1,116,766 px (1,005.09 km²) -> Matches Step 5.1 & 5.3 totals exactly.
+  • Calibrated Urban (P >= 0.35):         1,219,345 px (1,097.41 km²) -> Matches Step 5.1 & 5.3 totals exactly.
+  • Sensitive Interval Delta:             102,579 px (92.32 km²) -> Explains exact discrepancy between 0.35 and 0.50.
+============================================================================

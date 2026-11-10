@@ -1,0 +1,22 @@
+metric,value
+comparison_period,2025_to_2027
+comparison_valid_pixels,2449086
+actual_2025_urban_pixels,1185210
+predicted_2027_urban_pixels,1219345
+actual_2025_urban_percentage,48.393972
+predicted_2027_urban_percentage,49.787758
+net_urban_pixel_change,34135
+urban_percentage_point_change,1.393785
+net_urban_growth_percentage_vs_2025,2.880080
+stable_urban_pixels,1086537
+newly_urbanized_predicted_pixels,132808
+urban_to_nonurban_predicted_pixels,98673
+stable_nonurban_pixels,1131068
+predicted_nonurban_pixels,1229741
+pixel_area_km2,0.000900000000
+actual_2025_urban_area_km2,1066.689000
+predicted_2027_urban_area_km2,1097.410500
+net_urban_area_change_km2,30.721500
+newly_urbanized_predicted_area_km2,119.527200
+area_note,Area is reported only when the raster CRS is projected with known linear units.
+interpretation_note,"2027 values are model predictions, not observed ground truth."

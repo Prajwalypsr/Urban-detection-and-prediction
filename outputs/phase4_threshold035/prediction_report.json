@@ -1,0 +1,38 @@
+{
+    "project": "Bengaluru Urban Growth Prediction",
+    "model": "ConvLSTM",
+    "forecast_target_year": 2027,
+    "input_years": [
+        2023,
+        2025
+    ],
+    "checkpoint": "models\\convlstm\\best_convlstm.pth",
+    "checkpoint_epoch": 39,
+    "checkpoint_validation_loss": 0.3201028708095256,
+    "input_channels": 6,
+    "hidden_channels": 32,
+    "input_shape_per_patch": [
+        2,
+        64,
+        64,
+        6
+    ],
+    "output_shape_per_patch": [
+        1,
+        64,
+        64
+    ],
+    "patch_size": 64,
+    "stride": 32,
+    "spatial_tile_size": 256,
+    "threshold": 0.35,
+    "patches_predicted": 2726,
+    "patches_skipped_due_to_invalid_pixels": 1036,
+    "valid_pixels_predicted": 2449086,
+    "predicted_urban_pixels": 1219345,
+    "predicted_non_urban_pixels": 1229741,
+    "predicted_urban_percentage": 49.787757555267554,
+    "probability_raster": "outputs\\phase4_threshold035\\future_urban_probability.tif",
+    "urban_mask_raster": "outputs\\phase4_threshold035\\future_urban_mask.tif",
+    "caveat": "This is a one-step 2027 forecast from 2023 and 2025 imagery. The supplied training sequence ends with a 2025 target; 2027 forecasting is an extrapolation and is not independently validated by the Phase 3 test results."
+}

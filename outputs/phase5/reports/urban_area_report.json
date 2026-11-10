@@ -1,0 +1,176 @@
+{
+    "study_area": "Bengaluru Urban District, Karnataka, India",
+    "administrative_boundary": "FAO GAUL 2025 Level 2 (Bengaluru Urban, Code: 125532)",
+    "spatial_reference": {
+        "crs": "EPSG:32643",
+        "resolution_meters": [
+            30.0,
+            30.0
+        ],
+        "grid_dimensions": {
+            "width": 1852,
+            "height": 2122
+        },
+        "pixel_area_m2": 900.0,
+        "pixel_area_km2": 0.0009,
+        "affine_transform": [
+            30.0,
+            0.0,
+            752280.0,
+            0.0,
+            -30.0,
+            1464300.0,
+            0.0,
+            0.0,
+            1.0
+        ]
+    },
+    "common_valid_footprint": {
+        "method": "Exact dynamic intersection across Phase 2 validity mask, 6 historical Dynamic World labels, and both 2027 forecast masks",
+        "total_valid_pixels": 2449086,
+        "total_valid_area_km2": 2204.1774
+    },
+    "reconciliation_analysis": {
+        "threshold_035": {
+            "phase4_pixels": 1219345,
+            "step51_pixels": 1219345,
+            "pixel_difference": 0,
+            "phase4_area_km2": 1097.4105,
+            "step51_area_km2": 1097.4105,
+            "area_difference_km2": 0.0,
+            "status": "EXACT MATCH (0 mismatch)"
+        },
+        "threshold_050": {
+            "phase4_pixels": 1116766,
+            "step51_pixels": 1116766,
+            "pixel_difference": 0,
+            "phase4_area_km2": 1005.0894,
+            "step51_area_km2": 1005.0894,
+            "area_difference_km2": 0.0,
+            "status": "EXACT MATCH (0 mismatch)"
+        }
+    },
+    "methodological_notes": {
+        "historical_data": "Dynamic World V1 consensus annual composites, Band 2 (binary urban mask, threshold 0.5 built-up probability)",
+        "forecast_data": "ConvLSTM spatio-temporal neural network one-step extrapolation from 2023 & 2025 Landsat observations",
+        "threshold_035_description": "Validation-calibrated threshold tuned on historical validation window (2019+2021 -> 2023)",
+        "threshold_050_description": "Standard binary logistic threshold (p >= 0.50)",
+        "caution": "2027 values are model extrapolations and should not be treated as observed ground truth or confirmed municipal developments."
+    },
+    "historical_results": [
+        {
+            "year": 2015,
+            "status": "Observed",
+            "threshold_label": "Ground Truth (Dynamic World)",
+            "prediction_threshold": "",
+            "urban_pixels": 840268,
+            "non_urban_pixels": 1608818,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 756.2412,
+            "non_urban_area_km2": 1447.9362,
+            "urban_percentage": 34.3095,
+            "change_from_previous_km2": null,
+            "change_from_previous_percentage": null
+        },
+        {
+            "year": 2017,
+            "status": "Observed",
+            "threshold_label": "Ground Truth (Dynamic World)",
+            "prediction_threshold": "",
+            "urban_pixels": 891119,
+            "non_urban_pixels": 1557967,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 802.0071,
+            "non_urban_area_km2": 1402.1703,
+            "urban_percentage": 36.3858,
+            "change_from_previous_km2": 45.7659,
+            "change_from_previous_percentage": 6.0518
+        },
+        {
+            "year": 2019,
+            "status": "Observed",
+            "threshold_label": "Ground Truth (Dynamic World)",
+            "prediction_threshold": "",
+            "urban_pixels": 955756,
+            "non_urban_pixels": 1493330,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 860.1804,
+            "non_urban_area_km2": 1343.997,
+            "urban_percentage": 39.025,
+            "change_from_previous_km2": 58.1733,
+            "change_from_previous_percentage": 7.2535
+        },
+        {
+            "year": 2021,
+            "status": "Observed",
+            "threshold_label": "Ground Truth (Dynamic World)",
+            "prediction_threshold": "",
+            "urban_pixels": 1005437,
+            "non_urban_pixels": 1443649,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 904.8933,
+            "non_urban_area_km2": 1299.2841,
+            "urban_percentage": 41.0536,
+            "change_from_previous_km2": 44.7129,
+            "change_from_previous_percentage": 5.1981
+        },
+        {
+            "year": 2023,
+            "status": "Observed",
+            "threshold_label": "Ground Truth (Dynamic World)",
+            "prediction_threshold": "",
+            "urban_pixels": 1082058,
+            "non_urban_pixels": 1367028,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 973.8522,
+            "non_urban_area_km2": 1230.3252,
+            "urban_percentage": 44.1821,
+            "change_from_previous_km2": 68.9589,
+            "change_from_previous_percentage": 7.6207
+        },
+        {
+            "year": 2025,
+            "status": "Observed",
+            "threshold_label": "Ground Truth (Dynamic World)",
+            "prediction_threshold": "",
+            "urban_pixels": 1185210,
+            "non_urban_pixels": 1263876,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 1066.689,
+            "non_urban_area_km2": 1137.4884,
+            "urban_percentage": 48.394,
+            "change_from_previous_km2": 92.8368,
+            "change_from_previous_percentage": 9.5329
+        }
+    ],
+    "forecast_results": {
+        "threshold_035": {
+            "year": 2027,
+            "status": "Predicted",
+            "threshold_label": "Calibrated Sensitivity Threshold",
+            "prediction_threshold": 0.35,
+            "urban_pixels": 1219345,
+            "non_urban_pixels": 1229741,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 1097.4105,
+            "non_urban_area_km2": 1106.7669,
+            "urban_percentage": 49.7878,
+            "change_from_previous_km2": 30.7215,
+            "change_from_previous_percentage": 2.8801
+        },
+        "threshold_050": {
+            "year": 2027,
+            "status": "Predicted",
+            "threshold_label": "Standard Model Decision Threshold",
+            "prediction_threshold": 0.5,
+            "urban_pixels": 1116766,
+            "non_urban_pixels": 1332320,
+            "valid_pixels": 2449086,
+            "urban_area_km2": 1005.0894,
+            "non_urban_area_km2": 1199.088,
+            "urban_percentage": 45.5993,
+            "change_from_previous_km2": -61.5996,
+            "change_from_previous_percentage": -5.7748
+        }
+    }
+}

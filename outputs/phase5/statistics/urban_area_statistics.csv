@@ -1,0 +1,8 @@
+year,status,threshold_label,prediction_threshold,urban_pixels,non_urban_pixels,valid_pixels,urban_area_km2,non_urban_area_km2,urban_percentage,change_from_previous_km2,change_from_previous_percentage
+2015,Observed,Ground Truth (Dynamic World),,840268,1608818,2449086,756.2412,1447.9362,34.3095,,
+2017,Observed,Ground Truth (Dynamic World),,891119,1557967,2449086,802.0071,1402.1703,36.3858,45.7659,6.0518
+2019,Observed,Ground Truth (Dynamic World),,955756,1493330,2449086,860.1804,1343.997,39.025,58.1733,7.2535
+2021,Observed,Ground Truth (Dynamic World),,1005437,1443649,2449086,904.8933,1299.2841,41.0536,44.7129,5.1981
+2023,Observed,Ground Truth (Dynamic World),,1082058,1367028,2449086,973.8522,1230.3252,44.1821,68.9589,7.6207
+2025,Observed,Ground Truth (Dynamic World),,1185210,1263876,2449086,1066.689,1137.4884,48.394,92.8368,9.5329
+2027,Predicted,Calibrated Sensitivity Threshold,0.35,1219345,1229741,2449086,1097.4105,1106.7669,49.7878,30.7215,2.8801

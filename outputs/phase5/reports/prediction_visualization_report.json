@@ -1,0 +1,149 @@
+{
+    "study_area": "Bengaluru Urban District, Karnataka, India",
+    "spatial_footprint": {
+        "valid_pixels": 2449086,
+        "valid_area_km2": 2204.1774,
+        "crs": "EPSG:32643",
+        "resolution_m": [
+            30.0,
+            30.0
+        ]
+    },
+    "probability_surface_summary": {
+        "min_probability": 1.5452895240741782e-05,
+        "max_probability": 0.9999942779541016,
+        "mean_probability": 0.46118155121803284,
+        "median_probability": 0.34315165877342224,
+        "std_deviation": 0.42407122254371643,
+        "interquartile_range": [
+            0.022239359095692635,
+            0.9614015221595764
+        ],
+        "distribution_shape": "Distinctly bimodal (U-shaped) with peaks at non-urban (P < 0.1: 38.6%) and consolidated urban (P > 0.9: 31.4%)"
+    },
+    "threshold_sensitivity_intervals": [
+        {
+            "classification_status": "Consistently Non-urban",
+            "probability_range": "P < 0.35",
+            "lower_threshold": 0.0,
+            "upper_threshold": 0.35,
+            "pixel_count": 1229741,
+            "area_km2": 1106.7669,
+            "percentage_of_valid_footprint": 50.2122,
+            "interpretation": "High model confidence for non-urban preservation across both scenarios."
+        },
+        {
+            "classification_status": "Threshold-Sensitive Interval",
+            "probability_range": "0.35 <= P < 0.50",
+            "lower_threshold": 0.35,
+            "upper_threshold": 0.5,
+            "pixel_count": 102579,
+            "area_km2": 92.3211,
+            "percentage_of_valid_footprint": 4.1885,
+            "interpretation": "Threshold-sensitive decision boundary; classified as urban under 0.35 but non-urban under 0.50."
+        },
+        {
+            "classification_status": "Consistently Urban",
+            "probability_range": "P >= 0.50",
+            "lower_threshold": 0.5,
+            "upper_threshold": 1.0,
+            "pixel_count": 1116766,
+            "area_km2": 1005.0894,
+            "percentage_of_valid_footprint": 45.5993,
+            "interpretation": "High model confidence for urban presence across both scenarios."
+        }
+    ],
+    "probability_deciles": [
+        {
+            "probability_bin": "[0.0, 0.1)",
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "pixel_count": 945411,
+            "area_km2": 850.8699,
+            "percentage_of_valid_area": 38.6026
+        },
+        {
+            "probability_bin": "[0.1, 0.2)",
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "pixel_count": 151674,
+            "area_km2": 136.5066,
+            "percentage_of_valid_area": 6.1931
+        },
+        {
+            "probability_bin": "[0.2, 0.3)",
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "pixel_count": 93961,
+            "area_km2": 84.5649,
+            "percentage_of_valid_area": 3.8366
+        },
+        {
+            "probability_bin": "[0.3, 0.4)",
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "pixel_count": 74901,
+            "area_km2": 67.4109,
+            "percentage_of_valid_area": 3.0583
+        },
+        {
+            "probability_bin": "[0.4, 0.5)",
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "pixel_count": 66373,
+            "area_km2": 59.7357,
+            "percentage_of_valid_area": 2.7101
+        },
+        {
+            "probability_bin": "[0.5, 0.6)",
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "pixel_count": 65140,
+            "area_km2": 58.626,
+            "percentage_of_valid_area": 2.6598
+        },
+        {
+            "probability_bin": "[0.6, 0.7)",
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "pixel_count": 71053,
+            "area_km2": 63.9477,
+            "percentage_of_valid_area": 2.9012
+        },
+        {
+            "probability_bin": "[0.7, 0.8)",
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "pixel_count": 85167,
+            "area_km2": 76.6503,
+            "percentage_of_valid_area": 3.4775
+        },
+        {
+            "probability_bin": "[0.8, 0.9)",
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "pixel_count": 126745,
+            "area_km2": 114.0705,
+            "percentage_of_valid_area": 5.1752
+        },
+        {
+            "probability_bin": "[0.9, 1.0]",
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "pixel_count": 768661,
+            "area_km2": 691.7949,
+            "percentage_of_valid_area": 31.3856
+        }
+    ],
+    "reconciliation_proofs": {
+        "bins_sum_equals_valid_footprint": true,
+        "threshold_035_total_pixels": 1219345,
+        "threshold_050_total_pixels": 1116766,
+        "sensitive_interval_delta_pixels": 102579
+    },
+    "methodological_caveats": [
+        "Probability values reflect ConvLSTM sigmoid activation scores conditioned on 2023 and 2025 Landsat observations.",
+        "They do not represent formal Bayesian posterior probabilities of municipal zoning approvals or confirmed real-world developments.",
+        "The 0.35-0.50 range is documented strictly as a threshold-sensitive classification interval between the two modeled scenarios."
+    ]
+}

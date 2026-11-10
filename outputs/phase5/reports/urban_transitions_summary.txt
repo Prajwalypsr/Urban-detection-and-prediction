@@ -1,0 +1,74 @@
+============================================================================
+PHASE 5 — STEP 5.3: URBAN TRANSITION MATRIX AUDIT REPORT
+============================================================================
+
+Study Area:                 Bengaluru Urban District (EPSG:32643)
+Common Valid Footprint:     2,449,086 pixels (2,204.1774 km²)
+Matrix Convention:          Rows = Initial Year (t1), Columns = Final Year (t2)
+
+----------------------------------------------------------------------------
+TRANSITION MATRICES SUMMARY (AREA IN KM² AND PERCENTAGE OF DISTRICT)
+----------------------------------------------------------------------------
+Interval: 2015-2017 [Historical (Observed)] | Threshold: N/A
+  • Persistent Non-urban:     1,360.80 km² (61.74%)
+  • Newly Urbanized:             87.14 km² ( 3.95%)
+  • Urban to Non-urban:          41.37 km² ( 1.88%)
+  • Persistent Urban Core:      714.87 km² (32.43%)
+  • Net Urban Footprint Chg:    +45.77 km² (t1: 756.2 -> t2: 802.0 km²)
+
+Interval: 2017-2019 [Historical (Observed)] | Threshold: N/A
+  • Persistent Non-urban:     1,311.72 km² (59.51%)
+  • Newly Urbanized:             90.45 km² ( 4.10%)
+  • Urban to Non-urban:          32.28 km² ( 1.46%)
+  • Persistent Urban Core:      769.73 km² (34.92%)
+  • Net Urban Footprint Chg:    +58.17 km² (t1: 802.0 -> t2: 860.2 km²)
+
+Interval: 2019-2021 [Historical (Observed)] | Threshold: N/A
+  • Persistent Non-urban:     1,257.15 km² (57.03%)
+  • Newly Urbanized:             86.85 km² ( 3.94%)
+  • Urban to Non-urban:          42.14 km² ( 1.91%)
+  • Persistent Urban Core:      818.05 km² (37.11%)
+  • Net Urban Footprint Chg:    +44.71 km² (t1: 860.2 -> t2: 904.9 km²)
+
+Interval: 2021-2023 [Historical (Observed)] | Threshold: N/A
+  • Persistent Non-urban:     1,199.90 km² (54.44%)
+  • Newly Urbanized:             99.39 km² ( 4.51%)
+  • Urban to Non-urban:          30.43 km² ( 1.38%)
+  • Persistent Urban Core:      874.47 km² (39.67%)
+  • Net Urban Footprint Chg:    +68.96 km² (t1: 904.9 -> t2: 973.9 km²)
+
+Interval: 2023-2025 [Historical (Observed)] | Threshold: N/A
+  • Persistent Non-urban:     1,112.38 km² (50.47%)
+  • Newly Urbanized:            117.94 km² ( 5.35%)
+  • Urban to Non-urban:          25.11 km² ( 1.14%)
+  • Persistent Urban Core:      948.75 km² (43.04%)
+  • Net Urban Footprint Chg:    +92.84 km² (t1: 973.9 -> t2: 1,066.7 km²)
+
+Interval: 2015-2025 [Overall Historical Decadal (Observed)] | Threshold: N/A
+  • Persistent Non-urban:     1,104.47 km² (50.11%)
+  • Newly Urbanized:            343.47 km² (15.58%)
+  • Urban to Non-urban:          33.02 km² ( 1.50%)
+  • Persistent Urban Core:      723.22 km² (32.81%)
+  • Net Urban Footprint Chg:   +310.45 km² (t1: 756.2 -> t2: 1,066.7 km²)
+
+Interval: 2025-2027 [Forecast (Calibrated Threshold 0.35)] | Threshold: 0.35
+  • Persistent Non-urban:     1,017.96 km² (46.18%)
+  • Newly Urbanized:            119.53 km² ( 5.42%)
+  • Urban to Non-urban:          88.81 km² ( 4.03%)
+  • Persistent Urban Core:      977.88 km² (44.37%)
+  • Net Urban Footprint Chg:    +30.72 km² (t1: 1,066.7 -> t2: 1,097.4 km²)
+
+Interval: 2025-2027 [Forecast (Standard Threshold 0.50)] | Threshold: 0.50
+  • Persistent Non-urban:     1,063.11 km² (48.23%)
+  • Newly Urbanized:             74.38 km² ( 3.37%)
+  • Urban to Non-urban:         135.97 km² ( 6.17%)
+  • Persistent Urban Core:      930.71 km² (42.23%)
+  • Net Urban Footprint Chg:    -61.60 km² (t1: 1,066.7 -> t2: 1,005.1 km²)
+
+----------------------------------------------------------------------------
+2027 FORECAST SCENARIO COMPARISON (0.35 vs. 0.50):
+  • Persistent Urban Core:   0.35 = 977.88 km² | 0.50 = 930.71 km² (Diff: +47.17 km²)
+  • Newly Urbanized Growth:  0.35 = 119.53 km² | 0.50 = 74.38 km² (Diff: +45.15 km²)
+  • Urban-to-Nonurban Loss:  0.35 = 88.81 km² | 0.50 = 135.97 km² (Diff: -47.17 km²)
+  • Net Urban Delta vs 2025: 0.35 = +30.72 km² | 0.50 = -61.60 km²
+============================================================================

@@ -1,0 +1,8 @@
+interval,period_type,start_year,end_year,duration_years,start_urban_km2,end_urban_km2,net_pixel_change,absolute_change_km2,percentage_growth,share_percentage_point_change,annual_linear_change_km2,annual_linear_percentage,cagr_percentage,threshold_used
+2015-2017,Historical (Observed),2015,2017,2,756.2412,802.0071,50851,45.7659,6.0518,2.0763,22.8829,3.0259,2.9814,N/A
+2017-2019,Historical (Observed),2017,2019,2,802.0071,860.1804,64637,58.1733,7.2535,2.6392,29.0866,3.6267,3.5632,N/A
+2019-2021,Historical (Observed),2019,2021,2,860.1804,904.8933,49681,44.7129,5.1981,2.0286,22.3564,2.599,2.5661,N/A
+2021-2023,Historical (Observed),2021,2023,2,904.8933,973.8522,76621,68.9589,7.6207,3.1285,34.4795,3.8103,3.7404,N/A
+2023-2025,Historical (Observed),2023,2025,2,973.8522,1066.689,103152,92.8368,9.5329,4.2119,46.4184,4.7665,4.658,N/A
+2025-2027,Forecast (Calibrated Threshold 0.35),2025,2027,2,1066.689,1097.4105,34135,30.7215,2.8801,1.3938,15.3607,1.44,1.4298,0.35
+2025-2027,Forecast (Standard Threshold 0.50),2025,2027,2,1066.689,1005.0894,-68444,-61.5996,-5.7748,-2.7947,-30.7998,-2.8874,-2.9304,0.5

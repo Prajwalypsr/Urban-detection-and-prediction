@@ -1,0 +1,23 @@
+PHASE 5.1 - URBAN AREA CALCULATION VALIDATION
+==========================================================
+Study area: Bengaluru
+Common valid pixels: 2,449,086
+Pixel area: 0.000900000 km²
+Common valid area: 2,204.177 km²
+Grid checks: PASS (all inputs match the Phase 2 validity grid)
+Historical masks: PASS (binary 0/1 values on valid pixels)
+2027 forecast: PASS (binary 0/1 values on covered pixels)
+Comparison footprint: PASS (same pixels used for every year)
+
+YEARLY RESULTS
+----------------------------------------------------------
+2015 (Observed): 756.241 km² urban (34.31%)
+2017 (Observed): 802.007 km² urban (36.39%)
+2019 (Observed): 860.180 km² urban (39.03%)
+2021 (Observed): 904.893 km² urban (41.05%)
+2023 (Observed): 973.852 km² urban (44.18%)
+2025 (Observed): 1,066.689 km² urban (48.39%)
+2027 (Predicted): 1,097.410 km² urban (49.79%)
+
+NOTE: 2027 values are predictions, not observed measurements.
+NOTE: The 2027 forecast uses the calibrated 0.35 threshold output.

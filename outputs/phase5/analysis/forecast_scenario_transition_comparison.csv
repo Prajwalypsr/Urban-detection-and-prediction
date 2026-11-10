@@ -1,0 +1,12 @@
+metric,threshold_035,threshold_050,difference_035_minus_050
+Persistent Urban Core Area (km²),977.8833,930.7143,47.169
+Persistent Urban Pixels,1086537,1034127,52410
+Newly Urbanized Expansion Area (km²),119.5272,74.3751,45.1521
+Newly Urbanized Pixels,132808,82639,50169
+Urban to Non-urban Transition Area (km²),88.8057,135.9747,-47.169
+Urban to Non-urban Pixels,98673,151083,-52410
+Persistent Non-urban Area (km²),1017.9612,1063.1133,-45.1521
+Persistent Non-urban Pixels,1131068,1181237,-50169
+Total Forecasted Urban Area (km²),1097.4105,1005.0894,92.3211
+Total Forecasted Urban Pixels,1219345,1116766,102579
+Net Area Change vs 2025 (km²),30.7215,-61.5996,92.3211

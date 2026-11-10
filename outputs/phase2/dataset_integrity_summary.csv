@@ -1,0 +1,13 @@
+dataset,year,file,width,height,bands,crs,res_x,res_y,dtypes,nodata,valid_pixels,total_pixels,valid_pct,unique_values
+Landsat,2015,Bengaluru_2015.tif,1852,2122,6,EPSG:32643,30.0,30.0,"float32,float32,float32,float32,float32,float32",None,2449088,3929944,62.32%,N/A
+Urban_Mask,2015,Bengaluru_Urban_2015.tif,1852,2122,3,EPSG:32643,30.0,30.0,"float32,float32,float32",-9999.0,2449088,3929944,62.32%,"[0.0, 1.0]"
+Landsat,2017,Bengaluru_2017.tif,1852,2122,6,EPSG:32643,30.0,30.0,"float32,float32,float32,float32,float32,float32",None,2449088,3929944,62.32%,N/A
+Urban_Mask,2017,Bengaluru_Urban_2017.tif,1852,2122,3,EPSG:32643,30.0,30.0,"float32,float32,float32",-9999.0,2449088,3929944,62.32%,"[0.0, 1.0]"
+Landsat,2019,Bengaluru_2019.tif,1852,2122,6,EPSG:32643,30.0,30.0,"float32,float32,float32,float32,float32,float32",None,2449088,3929944,62.32%,N/A
+Urban_Mask,2019,Bengaluru_Urban_2019.tif,1852,2122,3,EPSG:32643,30.0,30.0,"float32,float32,float32",-9999.0,2449088,3929944,62.32%,"[0.0, 1.0]"
+Landsat,2021,Bengaluru_2021.tif,1852,2122,6,EPSG:32643,30.0,30.0,"float32,float32,float32,float32,float32,float32",None,2449086,3929944,62.32%,N/A
+Urban_Mask,2021,Bengaluru_Urban_2021.tif,1852,2122,3,EPSG:32643,30.0,30.0,"float32,float32,float32",-9999.0,2449088,3929944,62.32%,"[0.0, 1.0]"
+Landsat,2023,Bengaluru_2023.tif,1852,2122,6,EPSG:32643,30.0,30.0,"float32,float32,float32,float32,float32,float32",None,2449088,3929944,62.32%,N/A
+Urban_Mask,2023,Bengaluru_Urban_2023.tif,1852,2122,3,EPSG:32643,30.0,30.0,"float32,float32,float32",-9999.0,2449088,3929944,62.32%,"[0.0, 1.0]"
+Landsat,2025,Bengaluru_2025.tif,1852,2122,6,EPSG:32643,30.0,30.0,"float32,float32,float32,float32,float32,float32",None,2449088,3929944,62.32%,N/A
+Urban_Mask,2025,Bengaluru_Urban_2025.tif,1852,2122,3,EPSG:32643,30.0,30.0,"float32,float32,float32",-9999.0,2449088,3929944,62.32%,"[0.0, 1.0]"

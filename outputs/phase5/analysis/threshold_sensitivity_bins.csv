@@ -1,0 +1,4 @@
+classification_status,probability_range,lower_threshold,upper_threshold,pixel_count,area_km2,percentage_of_valid_footprint,interpretation
+Consistently Non-urban,P < 0.35,0.0,0.35,1229741,1106.7669,50.2122,High model confidence for non-urban preservation across both scenarios.
+Threshold-Sensitive Interval,0.35 <= P < 0.50,0.35,0.5,102579,92.3211,4.1885,Threshold-sensitive decision boundary; classified as urban under 0.35 but non-urban under 0.50.
+Consistently Urban,P >= 0.50,0.5,1.0,1116766,1005.0894,45.5993,High model confidence for urban presence across both scenarios.

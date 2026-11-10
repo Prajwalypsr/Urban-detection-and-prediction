@@ -1,0 +1,112 @@
+{
+  "study_area": "Bengaluru",
+  "period": "2015-2027",
+  "historical_years": [
+    2015,
+    2017,
+    2019,
+    2021,
+    2023,
+    2025
+  ],
+  "predicted_year": 2027,
+  "prediction_threshold": 0.35,
+  "common_valid_pixels": 2449086,
+  "pixel_area_km2": 0.0009,
+  "common_valid_area_km2": 2204.1774,
+  "comparison_method": "All years use the intersection of the Phase 2 common validity mask, valid coverage in all six historical urban labels, and valid coverage in the selected 2027 forecast.",
+  "interpretation_note": "2027 is a model prediction, not observed ground truth. Area statistics describe the common valid raster footprint.",
+  "results": [
+    {
+      "year": 2015,
+      "status": "Observed",
+      "urban_pixels": 840268,
+      "non_urban_pixels": 1608818,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 756.2411999999999,
+      "non_urban_area_km2": 1447.9361999999999,
+      "urban_percentage": 34.3094525876184,
+      "change_from_previous_km2": null,
+      "change_from_previous_percentage": null,
+      "prediction_threshold": ""
+    },
+    {
+      "year": 2017,
+      "status": "Observed",
+      "urban_pixels": 891119,
+      "non_urban_pixels": 1557967,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 802.0070999999999,
+      "non_urban_area_km2": 1402.1703,
+      "urban_percentage": 36.385778204603675,
+      "change_from_previous_km2": 45.76589999999999,
+      "change_from_previous_percentage": 6.051759676674583,
+      "prediction_threshold": ""
+    },
+    {
+      "year": 2019,
+      "status": "Observed",
+      "urban_pixels": 955756,
+      "non_urban_pixels": 1493330,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 860.1804,
+      "non_urban_area_km2": 1343.997,
+      "urban_percentage": 39.02500769674891,
+      "change_from_previous_km2": 58.17330000000004,
+      "change_from_previous_percentage": 7.253464464342029,
+      "prediction_threshold": ""
+    },
+    {
+      "year": 2021,
+      "status": "Observed",
+      "urban_pixels": 1005437,
+      "non_urban_pixels": 1443649,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 904.8933,
+      "non_urban_area_km2": 1299.2840999999999,
+      "urban_percentage": 41.05356038946774,
+      "change_from_previous_km2": 44.71289999999999,
+      "change_from_previous_percentage": 5.19808402981514,
+      "prediction_threshold": ""
+    },
+    {
+      "year": 2023,
+      "status": "Observed",
+      "urban_pixels": 1082058,
+      "non_urban_pixels": 1367028,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 973.8521999999999,
+      "non_urban_area_km2": 1230.3252,
+      "urban_percentage": 44.182115287090774,
+      "change_from_previous_km2": 68.95889999999997,
+      "change_from_previous_percentage": 7.620666436584289,
+      "prediction_threshold": ""
+    },
+    {
+      "year": 2025,
+      "status": "Observed",
+      "urban_pixels": 1185210,
+      "non_urban_pixels": 1263876,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 1066.689,
+      "non_urban_area_km2": 1137.4884,
+      "urban_percentage": 48.393972281904354,
+      "change_from_previous_km2": 92.83680000000015,
+      "change_from_previous_percentage": 9.53294555375037,
+      "prediction_threshold": ""
+    },
+    {
+      "year": 2027,
+      "status": "Predicted",
+      "urban_pixels": 1219345,
+      "non_urban_pixels": 1229741,
+      "valid_pixels": 2449086,
+      "urban_area_km2": 1097.4105,
+      "non_urban_area_km2": 1106.7669,
+      "urban_percentage": 49.787757555267554,
+      "change_from_previous_km2": 30.721499999999878,
+      "change_from_previous_percentage": 2.880080323318219,
+      "prediction_threshold": 0.35
+    }
+  ]
+}

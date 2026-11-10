@@ -1,0 +1,37 @@
+========================================================================
+PHASE 5 — STEP 5.1: URBAN AREA CALCULATION VALIDATION REPORT
+========================================================================
+
+Study Area:                 Bengaluru Urban District, Karnataka, India
+Coordinate Reference System: EPSG:32643
+Raster Grid Dimensions:     1852 cols × 2122 rows
+Single Pixel Ground Area:   900.00 m² (0.000900000 km²)
+Common Valid Footprint:     2,449,086 pixels (2,204.1774 km²)
+Spatial Grid Validation:    PASSED (0 dimension, CRS, or transform mismatch)
+Historical Value Integrity: PASSED (Strict binary 0/1 on valid pixels)
+Forecast Value Integrity:   PASSED (Strict binary 0/1 on valid pixels)
+
+------------------------------------------------------------------------
+YEARLY AREA AND EXPANSION STATISTICS
+------------------------------------------------------------------------
+Year   Status      Threshold  Urban Px     Urban km²    Share (%)  Change km²  
+------------------------------------------------------------------------
+2015   Observed    N/A        840,268     756.24       34.31      Baseline    
+2017   Observed    N/A        891,119     802.01       36.39      +45.77      
+2019   Observed    N/A        955,756     860.18       39.02      +58.17      
+2021   Observed    N/A        1,005,437   904.89       41.05      +44.71      
+2023   Observed    N/A        1,082,058   973.85       44.18      +68.96      
+2025   Observed    N/A        1,185,210   1,066.69     48.39      +92.84      
+2027   Predicted   0.35       1,219,345   1,097.41     49.79      +30.72      
+2027   Predicted   0.50       1,116,766   1,005.09     45.60      -61.60      
+------------------------------------------------------------------------
+
+RECONCILIATION WITH PHASE 4 OUTPUTS:
+  [threshold_035] Phase 4: 1,219,345 px (1,097.4105 km²) | Step 5.1: 1,219,345 px (1,097.4105 km²) | Result: EXACT MATCH (0 mismatch)
+  [threshold_050] Phase 4: 1,116,766 px (1,005.0894 km²) | Step 5.1: 1,116,766 px (1,005.0894 km²) | Result: EXACT MATCH (0 mismatch)
+
+KEY SCIENTIFIC FINDINGS:
+  1. Decadal Expansion (2015-2025): Mapped urban area expanded from 756.24 km² (34.31%) to 1,066.69 km² (48.39%), a net addition of +310.45 km² (+41.05%).
+  2. Forecast Sensitivity (2027): Under the calibrated 0.35 threshold, predicted urban area reaches 1,097.41 km² (49.79%, net change: +30.72 km²). Under the 0.50 standard threshold, predicted urban area is 1,005.09 km² (45.60%, net change: -61.60 km²).
+  3. Both forecasts represent model extrapolations under explicit threshold assumptions and are not ground-truth observations.
+========================================================================

@@ -1,0 +1,138 @@
+Project Root: G:\My Drive\project\Urban_Growth_Project
+Landsat Directory: data\processed\landsat
+Mask Directory: data\labels
+Evaluation Years: [2015, 2017, 2019, 2021, 2023, 2025]
+----------------------------------------------------------------------
+
+>>> EVALUATING YEAR: 2015 <<<
+  Landsat Image: Bengaluru_2015.tif
+    Dimensions : 1852 x 2122 | Bands: 6 (float32,float32,float32,float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : None (Background masked as NaN)
+    -> Established as Master Reference Grid.
+  Urban Mask   : Bengaluru_Urban_2015.tif
+    Dimensions : 1852 x 2122 | Bands: 3 (float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : -9999.0
+    Mask Values: [0.0, 1.0]
+  Pairwise Cross-Check (Landsat <-> Mask): [PASS]
+    - Dimensions Match       : PASS
+    - CRS Match              : PASS
+    - Resolution Match       : PASS
+    - Transform Match        : PASS
+    - Bounding Box Match     : PASS
+    - Valid Pixel Consistency: PASS
+
+>>> EVALUATING YEAR: 2017 <<<
+  Landsat Image: Bengaluru_2017.tif
+    Dimensions : 1852 x 2122 | Bands: 6 (float32,float32,float32,float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : None (Background masked as NaN)
+  Urban Mask   : Bengaluru_Urban_2017.tif
+    Dimensions : 1852 x 2122 | Bands: 3 (float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : -9999.0
+    Mask Values: [0.0, 1.0]
+  Pairwise Cross-Check (Landsat <-> Mask): [PASS]
+    - Dimensions Match       : PASS
+    - CRS Match              : PASS
+    - Resolution Match       : PASS
+    - Transform Match        : PASS
+    - Bounding Box Match     : PASS
+    - Valid Pixel Consistency: PASS
+
+>>> EVALUATING YEAR: 2019 <<<
+  Landsat Image: Bengaluru_2019.tif
+    Dimensions : 1852 x 2122 | Bands: 6 (float32,float32,float32,float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : None (Background masked as NaN)
+  Urban Mask   : Bengaluru_Urban_2019.tif
+    Dimensions : 1852 x 2122 | Bands: 3 (float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : -9999.0
+    Mask Values: [0.0, 1.0]
+  Pairwise Cross-Check (Landsat <-> Mask): [PASS]
+    - Dimensions Match       : PASS
+    - CRS Match              : PASS
+    - Resolution Match       : PASS
+    - Transform Match        : PASS
+    - Bounding Box Match     : PASS
+    - Valid Pixel Consistency: PASS
+
+>>> EVALUATING YEAR: 2021 <<<
+  Landsat Image: Bengaluru_2021.tif
+    Dimensions : 1852 x 2122 | Bands: 6 (float32,float32,float32,float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,086 / 3,929,944 (62.32%)
+    NoData     : None (Background masked as NaN)
+  Urban Mask   : Bengaluru_Urban_2021.tif
+    Dimensions : 1852 x 2122 | Bands: 3 (float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : -9999.0
+    Mask Values: [0.0, 1.0]
+  Pairwise Cross-Check (Landsat <-> Mask): [PASS]
+    - Dimensions Match       : PASS
+    - CRS Match              : PASS
+    - Resolution Match       : PASS
+    - Transform Match        : PASS
+    - Bounding Box Match     : PASS
+    - Valid Pixel Consistency: PASS (Difference: 2 pixels)
+
+>>> EVALUATING YEAR: 2023 <<<
+  Landsat Image: Bengaluru_2023.tif
+    Dimensions : 1852 x 2122 | Bands: 6 (float32,float32,float32,float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : None (Background masked as NaN)
+  Urban Mask   : Bengaluru_Urban_2023.tif
+    Dimensions : 1852 x 2122 | Bands: 3 (float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : -9999.0
+    Mask Values: [0.0, 1.0]
+  Pairwise Cross-Check (Landsat <-> Mask): [PASS]
+    - Dimensions Match       : PASS
+    - CRS Match              : PASS
+    - Resolution Match       : PASS
+    - Transform Match        : PASS
+    - Bounding Box Match     : PASS
+    - Valid Pixel Consistency: PASS
+
+>>> EVALUATING YEAR: 2025 <<<
+  Landsat Image: Bengaluru_2025.tif
+    Dimensions : 1852 x 2122 | Bands: 6 (float32,float32,float32,float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : None (Background masked as NaN)
+  Urban Mask   : Bengaluru_Urban_2025.tif
+    Dimensions : 1852 x 2122 | Bands: 3 (float32,float32,float32)
+    CRS        : EPSG:32643 | Resolution: (30.0, 30.0)
+    Valid Pix  : 2,449,088 / 3,929,944 (62.32%)
+    NoData     : -9999.0
+    Mask Values: [0.0, 1.0]
+  Pairwise Cross-Check (Landsat <-> Mask): [PASS]
+    - Dimensions Match       : PASS
+    - CRS Match              : PASS
+    - Resolution Match       : PASS
+    - Transform Match        : PASS
+    - Bounding Box Match     : PASS
+    - Valid Pixel Consistency: PASS
+
+======================================================================
+INTEGRITY VERIFICATION SUMMARY
+======================================================================
+Total Rasters Checked: 12 / 12 expected
+Master Reference Grid: Width=1852, Height=2122, CRS=EPSG:32643, Res=(30.0, 30.0)
+Expected Landsat Bands: 6 spectral bands
+Expected Mask Bands   : 3 diagnostic bands (built_probability, urban_mask, observation_count)
+
+>>> STATUS: ALL DATASET INTEGRITY CHECKS PASSED SUCCESSFULLY! <<<
+The Phase 1 dataset is 100% verified and ready for Phase 2 preprocessing.
+======================================================================

@@ -1,0 +1,50 @@
+{
+    "method": "Z-score standardization",
+    "training_years": [
+        2015,
+        2017,
+        2019
+    ],
+    "applied_years": [
+        2015,
+        2017,
+        2019,
+        2021,
+        2023,
+        2025
+    ],
+    "common_validity_mask": "outputs\\phase2\\common_temporal_validity_mask.tif",
+    "standard_deviation": "Population standard deviation",
+    "bands": {
+        "Blue": {
+            "mean": 0.05843080815439347,
+            "std": 0.018807455207228638,
+            "valid_pixel_count": 7347258
+        },
+        "Green": {
+            "mean": 0.09872746565054298,
+            "std": 0.025917635102571675,
+            "valid_pixel_count": 7347258
+        },
+        "Red": {
+            "mean": 0.12457992943499824,
+            "std": 0.0377948753237361,
+            "valid_pixel_count": 7347258
+        },
+        "NIR": {
+            "mean": 0.24125978308025486,
+            "std": 0.03976647360862038,
+            "valid_pixel_count": 7347258
+        },
+        "SWIR1": {
+            "mean": 0.27046103471020244,
+            "std": 0.06873899723212966,
+            "valid_pixel_count": 7347258
+        },
+        "SWIR2": {
+            "mean": 0.19991732579164734,
+            "std": 0.05874033293126257,
+            "valid_pixel_count": 7347258
+        }
+    }
+}
