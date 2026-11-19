@@ -118,3 +118,4 @@ Use this exact 10-slide outline for your IA-1 presentation to your guide and rev
 - **Deep Learning Library:** PyTorch 2.6.0.
 - **Geospatial Processing:** GDAL, Rasterio, Shapely, GeoPandas, PyProj.
 - **Front-End / UI:** Streamlit 1.40+, Folium, Leaflet.js.
+
