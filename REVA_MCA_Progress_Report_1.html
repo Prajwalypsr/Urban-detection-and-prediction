@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minor Project Progress Report - I | REVA University</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 25mm 20mm 25mm 20mm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #111;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 50px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        @media print {
+            body { background: none; }
+            .page {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                page-break-after: always;
+                max-width: 100%;
+            }
+            .no-print { display: none; }
+        }
+        .center { text-align: center; }
+        .justify { text-align: justify; text-justify: inter-word; }
+        h1, h2, h3, h4 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 18pt; text-align: center; font-weight: bold; text-transform: uppercase; }
+        h2 { font-size: 15pt; border-bottom: 1.5px solid #222; padding-bottom: 4px; margin-top: 30px; }
+        h3 { font-size: 13pt; margin-top: 18px; }
+        p { margin-bottom: 12px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10.5pt;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .cover-page {
+            text-align: center;
+            min-height: 950px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cover-univ {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #D35400; /* REVA orange */
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .cover-dept {
+            font-size: 13pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+        }
+        .cover-title {
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 1.4;
+            margin: 40px 0 20px 0;
+            padding: 0 10px;
+        }
+        .cover-sub {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .cover-details {
+            font-size: 11pt;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        .signature-box {
+            margin-top: 40px;
+            border-top: 1px dashed #666;
+            padding-top: 15px;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #D35400;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-btn:hover { background: #B94600; }
+        code, pre {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f7f7f7;
+            padding: 2px 4px;
+            font-size: 10pt;
+        }
+        pre {
+            padding: 12px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <!-- PAGE 1: COVER PAGE -->
+    <div class="page cover-page">
+        <div>
+            <div class="cover-univ">REVA UNIVERSITY</div>
+            <div class="cover-dept">School of Computer Science and Applications</div>
+            <p style="font-size: 10pt; margin: 0; color: #555;">Rukmini Knowledge Park, Kattigenahalli, Yelahanka, Bengaluru – 560064<br>www.reva.edu.in</p>
+        </div>
+
+        <div>
+            <div class="cover-title">Spatiotemporal Urban Growth Detection and Future Prediction using ConvLSTM Deep Learning</div>
+            <div class="cover-sub">Minor Project Progress Report – I</div>
+            <p style="font-size: 11pt; font-style: italic;">Submitted in partial fulfillment of the requirements for the award of the degree of</p>
+            <p style="font-size: 12pt; font-weight: bold; text-transform: uppercase;">Master of Computer Applications (MCA)<br><span style="font-size: 10pt; font-weight: normal;">III Semester — Academic Year 2026–2027</span></p>
+        </div>
+
+        <div style="display: flex; justify-content: space-around; text-align: left; margin: 30px 0;">
+            <div>
+                <strong>Submitted by:</strong><br>
+                1. <strong>[Candidate Name 1]</strong><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;SRN: [SRN 1]<br><br>
+                2. <strong>[Candidate Name 2]</strong><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;SRN: [SRN 2]
+            </div>
+            <div>
+                <strong>Under the guidance of:</strong><br>
+                <strong>[Guide Name]</strong><br>
+                [Designation]<br>
+                School of Computer Science & Applications<br>
+                REVA University, Bengaluru
+            </div>
+        </div>
+
+        <div style="font-weight: bold; font-size: 11pt; border-top: 1px solid #ddd; padding-top: 15px;">
+            November 2026
+        </div>
+    </div>
+
+    <!-- PAGE 2: TABLE OF CONTENTS -->
+    <div class="page">
+        <h1>Table of Contents</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%; text-align: center;">Sl. No.</th>
+                    <th style="width: 75%;">Content</th>
+                    <th style="width: 15%; text-align: center;">Page No.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="center"><strong>1</strong></td>
+                    <td><strong>Abstract</strong></td>
+                    <td class="center">1</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>2</strong></td>
+                    <td><strong>Introduction</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;2.1 Problem Statement<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;2.2 Motivation
+                    </td>
+                    <td class="center">2<br>2<br>3</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>3</strong></td>
+                    <td><strong>System Requirements</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;3.1 Hardware Requirements<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;3.2 Software Requirements
+                    </td>
+                    <td class="center">4<br>4<br>4</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>4</strong></td>
+                    <td><strong>Architecture Diagram & Methodology</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;4.1 High-Level System Architecture<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;4.2 Spatiotemporal ConvLSTM Cell Mechanics
+                    </td>
+                    <td class="center">5<br>5<br>6</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>5</strong></td>
+                    <td><strong>Literature Review</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;5.1 Comparative Literature Survey Table<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;5.2 Research Gaps Identified
+                    </td>
+                    <td class="center">7<br>7<br>8</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>6</strong></td>
+                    <td><strong>Data Collection / Dataset Description</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.1 Study Area Definition (FAO GAUL Code 125532)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.2 Satellite Sensor Characteristics (USGS Landsat 8/9)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.3 Temporal Baseline & Preprocessing Workflow<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.4 Spatiotemporal Patch Segmentation (64 &times; 64)
+                    </td>
+                    <td class="center">9<br>9<br>9<br>10<br>10</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>7</strong></td>
+                    <td><strong>Gantt Chart / Project Timeline</strong></td>
+                    <td class="center">11</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>8</strong></td>
+                    <td><strong>Conclusion & Immediate Next Steps</strong></td>
+                    <td class="center">12</td>
+                </tr>
+                <tr>
+                    <td class="center"><strong>-</strong></td>
+                    <td><strong>Guide Approval & Signature Sheet</strong></td>
+                    <td class="center">13</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGE 3: ABSTRACT & INTRODUCTION -->
+    <div class="page justify">
+        <h2>1. Abstract</h2>
+        <p>
+            Urban sprawl in major metropolitan hubs presents one of the most critical infrastructural and environmental challenges of modern urbanization. Bengaluru Urban District, globally recognized as the silicon capital of India, has experienced accelerated, non-linear physical expansion over the past decade (2015–2025). This rapid horizontal growth has severely stressed municipal water tables, encroached on historical lakes, degraded agricultural buffer zones, and exacerbated the Urban Heat Island (UHI) phenomenon.
+        </p>
+        <p>
+            Traditional computational approaches to urban growth modeling—predominantly Cellular Automata (CA), Markov Chains, and Multi-Criteria Evaluation (MCE)—rely on hand-crafted transition probability rules or assume linear spatial propagation. Consequently, they fail to learn complex, non-linear spatiotemporal interactions and structural dependencies inherent to dynamic urban agglomerations.
+        </p>
+        <p>
+            This project proposes an end-to-end spatiotemporal deep learning framework that integrates ten years of biennial multi-spectral satellite imagery from <strong>USGS Landsat 8 and Landsat 9</strong> (30-meter ground resolution, re-projected to EPSG:32643 UTM Zone 43N) with a <strong>Convolutional Long Short-Term Memory (ConvLSTM)</strong> network. Unlike conventional LSTMs that flatten spatial raster matrices into one-dimensional vectors (thereby destroying critical spatial topology), ConvLSTM replaces matrix multiplication inside recurrent memory cells with two-dimensional convolution operators. This architectural design enables the simultaneous extraction of spatial localized features (neighborhood agglomeration) and long-term temporal progression (decadal growth velocity).
+        </p>
+        <p>
+            Till the current milestone (Progress Report – I / Minor Project IA-1), the complete satellite data collection, spatial alignment, surface reflectance normalization, cloud masking, and spatiotemporal patch generation ($64\times 64$ non-overlapping matrices) across six historical timesteps (2015, 2017, 2019, 2021, 2023, 2025) have been completed and validated. The mathematical architecture of the ConvLSTM network has been formulated, establishing a clean foundation for model training, holdout evaluation against 2025 ground truth, and forecasting future urban extent for the year 2027.
+        </p>
+        <p><strong>Keywords:</strong> Remote Sensing, Geospatial Data Science, Deep Learning, ConvLSTM, Urban Growth Modeling, Landsat 8/9, Bengaluru Urban District, Spatiotemporal Analysis.</p>
+
+        <h2>2. Introduction</h2>
+        <h3>2.1 Problem Statement</h3>
+        <p>
+            Bengaluru Urban District has transitioned from a compact, garden-centric plateau into an expansive, polycentric megacity covering over 2,160 km&sup2;. The emergence of major technology corridors (such as Whitefield, Electronic City, Sarjapur Road, and the Kempegowda International Airport corridor) has spurred immense population migration and massive horizontal real estate conversion.
+        </p>
+        <p>
+            Urban planning agencies, including the Bangalore Development Authority (BDA) and Bruhat Bengaluru Mahanagara Palike (BBMP), face significant obstacles in anticipating where and how rapidly peri-urban rural zones will transform into built environments. The core problem statement of this project is:
+        </p>
+        <blockquote style="border-left: 3px solid #D35400; padding-left: 15px; margin: 15px 0; font-style: italic;">
+            "To design, implement, and validate a spatiotemporal deep learning architecture capable of analyzing multi-temporal satellite imagery (2015–2025) to automatically detect historical urban physical expansion and accurately forecast future spatial growth patterns for Bengaluru Urban District."
+        </blockquote>
+
+        <h3>2.2 Motivation</h3>
+        <p>
+            <strong>1. Civic & Environmental Necessity:</strong> Rapid, unmonitored urbanization in Bengaluru has led to the catastrophic depletion of green cover, severe urban flooding, and thermal discomfort. Providing planners with accurate, data-driven predictive maps enables sustainable zoning, infrastructure allocation, and natural ecosystem preservation.
+        </p>
+        <p>
+            <strong>2. Technological Synergy:</strong> Combining Earth Observation (EO) satellite data with modern deep learning offers unprecedented capability. Satellite sensors provide repeatable, objective historical records, while convolutional-recurrent architectures provide the mathematical power to learn spatiotemporal dynamics without human subjectivity.
+        </p>
+        <p>
+            <strong>3. Academic Relevance:</strong> This research bridges Geospatial Analytics with Deep Learning, applying state-of-the-art ConvLSTM networks to solve a pressing regional problem right here in Bengaluru.
+        </p>
+    </div>
+
+    <!-- PAGE 4: SYSTEM REQUIREMENTS & ARCHITECTURE -->
+    <div class="page justify">
+        <h2>3. System Requirements</h2>
+        <h3>3.1 Hardware Requirements</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Minimum Specification</th>
+                    <th>Recommended Specification</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Processor</strong></td>
+                    <td>Intel Core i5 / AMD Ryzen 5 (4 Cores, 2.5 GHz)</td>
+                    <td>Intel Core i7 / AMD Ryzen 7 (8 Cores, 3.2 GHz+)</td>
+                </tr>
+                <tr>
+                    <td><strong>System Memory (RAM)</strong></td>
+                    <td>8 GB DDR4</td>
+                    <td>16 GB / 32 GB DDR4</td>
+                </tr>
+                <tr>
+                    <td><strong>Storage</strong></td>
+                    <td>10 GB available SSD space</td>
+                    <td>25 GB available NVMe SSD space</td>
+                </tr>
+                <tr>
+                    <td><strong>GPU (Optional)</strong></td>
+                    <td>Integrated Graphics (CPU supported)</td>
+                    <td>NVIDIA GeForce GTX 1660 / RTX 3060 (6GB+ VRAM)</td>
+                </tr>
+                <tr>
+                    <td><strong>Operating System</strong></td>
+                    <td>Microsoft Windows 10/11 64-bit</td>
+                    <td>Windows 11 64-bit / Ubuntu 22.04 LTS</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 Software Requirements</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Layer</th>
+                    <th>Technology / Library</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Language</strong></td>
+                    <td>Python</td>
+                    <td>3.10 / 3.11</td>
+                    <td>Core development platform</td>
+                </tr>
+                <tr>
+                    <td><strong>Deep Learning</strong></td>
+                    <td>PyTorch / Torchvision</td>
+                    <td>2.5.0+</td>
+                    <td>Model definition, autograd, tensor operations</td>
+                </tr>
+                <tr>
+                    <td><strong>Geospatial Processing</strong></td>
+                    <td>GDAL & Rasterio</td>
+                    <td>3.8+ / 1.3+</td>
+                    <td>GeoTIFF reading, reprojection, affine transforms</td>
+                </tr>
+                <tr>
+                    <td><strong>Vector GIS</strong></td>
+                    <td>Shapely & GeoPandas</td>
+                    <td>2.0+ / 0.14+</td>
+                    <td>Boundary clipping & spatial geometries</td>
+                </tr>
+                <tr>
+                    <td><strong>Scientific Computing</strong></td>
+                    <td>NumPy & Pandas</td>
+                    <td>1.26+ / 2.2+</td>
+                    <td>Multi-dimensional matrix operations</td>
+                </tr>
+                <tr>
+                    <td><strong>Dashboard & UI</strong></td>
+                    <td>Streamlit, Folium, Leaflet.js</td>
+                    <td>Latest</td>
+                    <td>Interactive map and user interface</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Architecture Diagram & Methodology</h2>
+        <h3>4.1 High-Level System Architecture</h3>
+        <pre>
++-----------------------------------------------------------------------------------+
+|                         MODULE 1: DATA ACQUISITION & PREPROCESSING                |
+|  - USGS Landsat 8/9 Multi-Spectral Surface Reflectance (2015, 2017, 2019, 2021,   |
+|    2023, 2025) at 30-meter resolution                                             |
+|  - Reprojection to EPSG:32643 (UTM Zone 43N)                                      |
+|  - FAO GAUL Boundary Extraction (Code: 125532 - Bengaluru Urban District)         |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+|                     MODULE 2: SPATIOTEMPORAL DATASET FORMULATION                  |
+|  - Generation of Common Temporal Validity Mask (2,449,086 valid pixels)           |
+|  - Min-Max Surface Reflectance Feature Normalization                              |
+|  - Spatial Tiling into Non-Overlapping 64x64 Pixel Patches                        |
+|  - Creation of Temporal Sliding Sequences: [t1, t2, t3, t4, t5] -> Target [t6]   |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+|                      MODULE 3: CONVLSTM DEEP LEARNING ARCHITECTURE                |
+|  - Spatiotemporal Convolutional Recurrent Neural Network (43,937 parameters)      |
+|  - 2D Spatial Convolutions inside Input, Forget, and Output Gates                 |
+|  - Loss Function: Binary Cross-Entropy (BCE) with Logits                          |
+|  - Optimizer: Adam (lr = 0.001) with Early Stopping Regularization               |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+|                  MODULE 4: HOLDOUT TESTING & BENCHMARK VALIDATION                 |
+|  - Evaluation strictly on unseen 2025 ground truth to ensure zero leakage         |
+|  - Confusion Matrix, Accuracy, Precision, Recall, F1-Score, and Mean IoU         |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+|                     MODULE 5: 2027 INFERENCE & SENSITIVITY CALIBRATION            |
+|  - Autoregressive Step-Ahead Prediction for Year 2027                             |
+|  - Continuous Probability Surface Raster Generation                               |
+|  - Dual-Threshold Scenarios: T = 0.35 (Rapid Growth) vs T = 0.50 (Conservative)   |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+|                       MODULE 6: "URBAN SCOPE" DEPLOYED DASHBOARD                  |
+|  - 60 FPS Hardware-Accelerated Interactive Time-Machine Web Interface (Streamlit) |
++-----------------------------------------------------------------------------------+
+        </pre>
+    </div>
+
+    <!-- PAGE 5: CONVLSTM MECHANICS & LITERATURE REVIEW -->
+    <div class="page justify">
+        <h3>4.2 Spatiotemporal ConvLSTM Cell Mechanics</h3>
+        <p>
+            In traditional LSTM networks, transitions are calculated via matrix multiplications:
+            <br><code>i_t = &sigma;(W_xi &times; x_t + W_hi &times; h_{t-1} + b_i)</code>
+        </p>
+        <p>
+            In the <strong>ConvLSTM</strong> architecture adopted in this project, matrix multiplication is replaced with <strong>2D convolution operators (&ast;)</strong>, preserving spatial dimensions ($H \times W$):
+        </p>
+        <ul>
+            <li><strong>Input Gate:</strong> <code>i_t = &sigma;(W_xi &ast; X_t + W_hi &ast; H_{t-1} + W_ci &comp; C_{t-1} + b_i)</code></li>
+            <li><strong>Forget Gate:</strong> <code>f_t = &sigma;(W_xf &ast; X_t + W_hf &ast; H_{t-1} + W_cf &comp; C_{t-1} + b_f)</code></li>
+            <li><strong>Cell State:</strong> <code>C_t = f_t &comp; C_{t-1} + i_t &comp; tanh(W_xc &ast; X_t + W_hc &ast; H_{t-1} + b_c)</code></li>
+            <li><strong>Output Gate:</strong> <code>o_t = &sigma;(W_xo &ast; X_t + W_ho &ast; H_{t-1} + W_co &comp; C_t + b_o)</code></li>
+            <li><strong>Hidden State:</strong> <code>H_t = o_t &comp; tanh(C_t)</code></li>
+        </ul>
+        <p>
+            Where &ast; denotes 2D convolution, &comp; denotes the Hadamard element-wise product, and &sigma; is the Sigmoid activation function. This ensures that spatial dependencies between adjacent land parcels are preserved during recurrent temporal updates.
+        </p>
+
+        <h2>5. Literature Review</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Sl.</th>
+                    <th style="width: 20%;">Authors & Year</th>
+                    <th style="width: 25%;">Paper Title</th>
+                    <th style="width: 25%;">Methodology</th>
+                    <th style="width: 25%;">Findings & Limitations</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="center">1</td>
+                    <td>Shi et al. (2015)</td>
+                    <td><em>Convolutional LSTM Network</em></td>
+                    <td>ConvLSTM with convolutional recurrent cells</td>
+                    <td>Proved ConvLSTM outperforms standard LSTM in spatiotemporal radar sequences. (Limited to meteorological data).</td>
+                </tr>
+                <tr>
+                    <td class="center">2</td>
+                    <td>Gong et al. (2020)</td>
+                    <td><em>Annual maps of global artificial impervious area (GAIA)</em></td>
+                    <td>Multi-temporal Landsat processing with Random Forest</td>
+                    <td>Produced 30-year global impervious surface maps with high consistency. (Historical mapping only; lacks forecasting).</td>
+                </tr>
+                <tr>
+                    <td class="center">3</td>
+                    <td>Ramachandra et al. (2018)</td>
+                    <td><em>Spatiotemporal Dynamics of Urban Growth in Bengaluru</em></td>
+                    <td>Cellular Automata (CA) and Markov Chain modeling</td>
+                    <td>Documented >70% loss of vegetation and water bodies in Bengaluru. (Transition rules are heuristic and manual).</td>
+                </tr>
+                <tr>
+                    <td class="center">4</td>
+                    <td>Guan et al. (2019)</td>
+                    <td><em>Modeling urban land use change by combining CA and deep learning</em></td>
+                    <td>CNN coupled with Cellular Automata</td>
+                    <td>CNN extracts richer spatial features than manual metrics. (CNN and CA were separate; not an end-to-end model).</td>
+                </tr>
+                <tr>
+                    <td class="center">5</td>
+                    <td>Zan et al. (2022)</td>
+                    <td><em>Spatiotemporal prediction of urban expansion based on ConvLSTM</em></td>
+                    <td>ConvLSTM applied to medium-resolution satellite rasters</td>
+                    <td>Confirmed ConvLSTM achieves higher spatial accuracy than CA. (Evaluated single fixed 0.50 threshold, ignoring uncertainty).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGE 6: DATASET & TIMELINE -->
+    <div class="page justify">
+        <h2>6. Data Collection / Dataset Description</h2>
+        <h3>6.1 Study Area Definition</h3>
+        <p>
+            The designated study area is <strong>Bengaluru Urban District</strong>, Karnataka, India (FAO GAUL Level 2 Code: <strong>125532</strong>). Centered at 12.9716&deg; N, 77.5946&deg; E, the district spans an administrative area of <strong>2,169.83 km&sup2;</strong>. All rasters are re-projected to <strong>EPSG:32643 (UTM Zone 43N)</strong>, providing an exact 30-meter metric grid cell ($900\text{ m}^2$).
+        </p>
+
+        <h3>6.2 Satellite Sensor Characteristics</h3>
+        <ul>
+            <li><strong>Sensors:</strong> USGS Landsat 8 (OLI) and Landsat 9 (OLI-2).</li>
+            <li><strong>Product Level:</strong> Level-2 Surface Reflectance (Collection 2, Tier 1).</li>
+            <li><strong>Spatial Resolution:</strong> 30 meters per pixel.</li>
+            <li><strong>Bands Utilized:</strong> Red (B4), Near-Infrared / NIR (B5), and Shortwave-Infrared / SWIR-1 (B6).</li>
+        </ul>
+
+        <h3>6.3 Temporal Baseline & Preprocessing Workflow</h3>
+        <p>
+            Six biennial cloud-free dry-season composites were processed:
+            <br><code>T1 = 2015,  T2 = 2017,  T3 = 2019,  T4 = 2021,  T5 = 2023,  T6 = 2025</code>
+        </p>
+        <p>
+            <strong>Work Completed Till Date:</strong>
+            <br>1. Aligned all 6 epochs to identical grid dimensions (2,228 &times; 2,058 pixels).
+            <br>2. Formulated a common temporal validity mask of <strong>2,449,086 valid pixels (2,204.18 km&sup2;)</strong>.
+            <br>3. Normalized surface reflectance across sensor epochs using 2nd and 98th percentile stretching.
+            <br>4. Extracted non-overlapping <strong>64 &times; 64 pixel spatiotemporal patches</strong> for neural training.
+        </p>
+
+        <h2>7. Gantt Chart / Project Timeline</h2>
+        <pre>
++-----------------------------------------------------------------------------------------------------------------+
+| Activity / Milestone                      | Sept 2026 | Oct 2026  | Nov 2026  | Dec 2026  | Jan 2027  | Feb 2027  |
++-----------------------------------------------------------------------------------------------------------------+
+| Guide Allotment & Topic Finalization (R1) | [XXXX]    |           |           |           |           |           |
+| Submission of Title & Abstract (R2)       |           | [XXXX]    |           |           |           |           |
+| Literature Survey & SRS (R3)              |           |   [XXXX]  |           |           |           |           |
+| Module Presentation (R4)                  |           |           | [XXXX]    |           |           |           |
+| Dataset Description Presentation (R5)     |           |           |   [XXXX]  |           |           |           |
+| Minor Project - IA1 (CURRENT MILESTONE)   |           |           |   [****]  |           |           |           |
+| Model Coding & Training Loop (R6)         |           |           |     [   ] |           |           |           |
+| Prediction Generation & Results (R7)      |           |           |           | [   ]     |           |           |
+| Holdout Testing & Evaluation (R8)         |           |           |           |   [   ]   |           |           |
+| Final Report Preparation (R9)             |           |           |           |           | [   ]     |           |
+| Minor Project - IA2 Submission            |           |           |           |           |   [   ]   |           |
+| Final Demonstration & SEE Viva            |           |           |           |           |           | [   ]     |
++-----------------------------------------------------------------------------------------------------------------+
+Key: [XXXX] Completed Milestone | [****] Current Review (IA-1) | [   ] Upcoming Scheduled Phase
+        </pre>
+
+        <h2>8. Conclusion & Immediate Next Steps</h2>
+        <p>
+            <strong>Progress Till IA-1:</strong> Successfully formulated the research problem, completed the literature survey, processed 10 years of satellite data across 6 biennial timesteps, generated normalized 64&times;64 patches, and defined the ConvLSTM mathematical architecture.
+        </p>
+        <p>
+            <strong>Immediate Next Step (Review 6 — Nov 30):</strong> Implement the PyTorch training pipeline, backpropagation loop, and evaluate training/validation loss convergence over 50 epochs.
+        </p>
+    </div>
+
+    <!-- PAGE 7: SIGNATURE PAGE -->
+    <div class="page">
+        <h2 style="text-align: center; margin-top: 40px;">Guide Approval & Assessment Sheet</h2>
+        <br><br>
+        <p><strong>Project Title:</strong> Spatiotemporal Urban Growth Detection and Future Prediction using ConvLSTM Deep Learning</p>
+        <br>
+        <div style="display: flex; justify-content: space-between; margin: 30px 0;">
+            <div>
+                <strong>Student 1:</strong><br>
+                Name: ____________________________________<br>
+                SRN: _____________________________________<br>
+                Signature: ________________________________<br>
+                Date: ____________________________________
+            </div>
+            <div>
+                <strong>Student 2:</strong><br>
+                Name: ____________________________________<br>
+                SRN: _____________________________________<br>
+                Signature: ________________________________<br>
+                Date: ____________________________________
+            </div>
+        </div>
+
+        <br><br>
+        <div class="signature-box">
+            <p><strong>Review Assessment & Guide's Remarks:</strong></p>
+            <p style="border-bottom: 1px dotted #888; height: 28px;"></p>
+            <p style="border-bottom: 1px dotted #888; height: 28px;"></p>
+            <p style="border-bottom: 1px dotted #888; height: 28px;"></p>
+            <br><br>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <strong>Guide Name:</strong> ____________________________<br>
+                    <strong>Designation:</strong> ____________________________<br>
+                    School of Computer Science & Applications<br>
+                    REVA University, Bengaluru
+                </div>
+                <div style="text-align: right;">
+                    __________________________________________<br>
+                    <strong>Signature of the Guide with Date</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
