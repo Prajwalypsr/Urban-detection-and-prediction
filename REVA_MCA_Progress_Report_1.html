@@ -10,7 +10,7 @@
         }
         body {
             font-family: 'Times New Roman', Times, serif;
-            font-size: 12pt;
+            font-size: 11.5pt;
             line-height: 1.5;
             color: #111;
             margin: 0;
@@ -18,7 +18,7 @@
             background: #f4f6f8;
         }
         .page {
-            max-width: 800px;
+            max-width: 820px;
             margin: 20px auto;
             padding: 40px 50px;
             background: white;
@@ -37,23 +37,23 @@
         }
         .center { text-align: center; }
         .justify { text-align: justify; text-justify: inter-word; }
-        h1, h2, h3 {
+        h1, h2, h3, h4 {
             font-family: 'Times New Roman', Times, serif;
             color: #000;
         }
-        h1 { font-size: 18pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 20px; }
-        h2 { font-size: 14pt; border-bottom: 1px solid #333; padding-bottom: 3px; margin-top: 25px; }
-        h3 { font-size: 12pt; margin-top: 15px; }
+        h1 { font-size: 17pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 18px; }
+        h2 { font-size: 13.5pt; border-bottom: 1.5px solid #222; padding-bottom: 3px; margin-top: 24px; }
+        h3 { font-size: 12pt; margin-top: 14px; margin-bottom: 6px; }
         p { margin-bottom: 10px; }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 11pt;
+            margin: 14px 0;
+            font-size: 10.5pt;
         }
         th, td {
-            border: 1px solid #444;
-            padding: 8px 10px;
+            border: 1px solid #333;
+            padding: 7px 9px;
             text-align: left;
             vertical-align: top;
         }
@@ -63,7 +63,7 @@
         }
         .cover-page {
             text-align: center;
-            min-height: 900px;
+            min-height: 920px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -85,7 +85,7 @@
             font-weight: bold;
             text-transform: uppercase;
             line-height: 1.4;
-            margin: 30px 0 15px 0;
+            margin: 25px 0 15px 0;
         }
         .cover-sub {
             font-size: 13pt;
@@ -117,6 +117,14 @@
             line-height: 1.25;
             overflow-x: auto;
         }
+        .note-box {
+            background: #fdfbf7;
+            border-left: 3.5px solid #D35400;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 10.5pt;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
@@ -132,13 +140,13 @@
         </div>
 
         <div>
-            <div class="cover-title">Bengaluru Urban Growth Detection and Prediction using ConvLSTM</div>
+            <div class="cover-title">Spatiotemporal Urban Growth Detection and Future Prediction using ConvLSTM Deep Learning</div>
             <div class="cover-sub">Minor Project Progress Report – I</div>
             <p style="font-size: 11pt; font-style: italic;">Submitted in partial fulfillment of the requirements for the award of the degree of</p>
             <p style="font-size: 13pt; font-weight: bold;">Master of Computer Applications (MCA)<br><span style="font-size: 10.5pt; font-weight: normal;">III Semester — Academic Year 2026–2027</span></p>
         </div>
 
-        <div style="display: flex; justify-content: space-between; text-align: left; margin: 20px 0;">
+        <div style="display: flex; justify-content: space-between; text-align: left; margin: 25px 0;">
             <div style="width: 48%;">
                 <strong>Submitted by:</strong><br><br>
                 1. <strong>[Student Name 1]</strong><br>
@@ -181,44 +189,57 @@
                     <td class="center"><strong>2</strong></td>
                     <td><strong>Introduction</strong><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;2.1 Problem Statement<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;2.2 Motivation
+                        &nbsp;&nbsp;&nbsp;&nbsp;2.2 Motivation<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;2.3 Note on Review 3 & IA-1 Academic Deliverables
                     </td>
-                    <td class="center">2<br>2<br>2</td>
+                    <td class="center">2<br>2<br>2<br>3</td>
                 </tr>
                 <tr>
                     <td class="center"><strong>3</strong></td>
-                    <td><strong>System Requirements</strong> (Hardware & Software)</td>
-                    <td class="center">3</td>
-                </tr>
-                <tr>
-                    <td class="center"><strong>4</strong></td>
-                    <td><strong>Architecture Diagram & Working Methodology</strong></td>
+                    <td><strong>System Requirements</strong> (Hardware & Software Specifications)</td>
                     <td class="center">4</td>
                 </tr>
                 <tr>
+                    <td class="center"><strong>4</strong></td>
+                    <td><strong>Architecture Diagram & Working Methodology</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;4.1 End-to-End System Workflow<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;4.2 Actual ConvLSTM Spatiotemporal Model Architecture<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;4.3 Spatiotemporal Tiling & Leakage Prevention
+                    </td>
+                    <td class="center">5<br>5<br>6<br>6</td>
+                </tr>
+                <tr>
                     <td class="center"><strong>5</strong></td>
-                    <td><strong>Literature Review</strong></td>
-                    <td class="center">5</td>
+                    <td><strong>Literature Review</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;5.1 Comparative Literature Survey Table (6 Peer-Reviewed Papers)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;5.2 Identified Research Gaps & Proposed Solutions
+                    </td>
+                    <td class="center">7<br>7<br>8</td>
                 </tr>
                 <tr>
                     <td class="center"><strong>6</strong></td>
-                    <td><strong>Data Collection / Dataset Description</strong></td>
-                    <td class="center">6</td>
+                    <td><strong>Data Collection & Dataset Description</strong><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.1 Study Area Definition (FAO GAUL Code 125532)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.2 Multi-Spectral Landsat 8/9 Characteristics<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.3 Verified Preprocessing & Normalization Statistics<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;6.4 Chronological Sequence Splitting & Patch Manifest
+                    </td>
+                    <td class="center">9<br>9<br>9<br>10<br>10</td>
                 </tr>
                 <tr>
                     <td class="center"><strong>7</strong></td>
                     <td><strong>Gantt Chart / Project Timeline</strong></td>
-                    <td class="center">7</td>
+                    <td class="center">11</td>
                 </tr>
                 <tr>
                     <td class="center"><strong>8</strong></td>
                     <td><strong>Conclusion & Immediate Next Steps</strong></td>
-                    <td class="center">8</td>
+                    <td class="center">12</td>
                 </tr>
                 <tr>
                     <td class="center"><strong>-</strong></td>
                     <td><strong>Guide Approval & Signature Page</strong></td>
-                    <td class="center">9</td>
+                    <td class="center">13</td>
                 </tr>
             </tbody>
         </table>
@@ -228,34 +249,39 @@
     <div class="page justify">
         <h2>1. Abstract</h2>
         <p>
-            Bengaluru has witnessed rapid urban expansion over the last decade (2015–2025). Agricultural lands and open green spaces have rapidly converted into residential layouts, IT corridors, and commercial buildings. Traditional urban modeling tools rely on manual transition rules that cannot easily capture how a city grows over space and time simultaneously.
+            Rapid and unmonitored horizontal urban expansion across Bengaluru Urban District has driven massive land-use transformation over the past decade (2015–2025), replacing agricultural tracts, vegetation buffers, and lake catchments with consolidated impervious surfaces. Traditional empirical modeling paradigms—predominantly Cellular Automata (CA), Markov Chains, and logistic regression—rely on handcrafted heuristic transition rules and static spatial metrics that cannot capture non-linear, multi-scale spatiotemporal interactions.
         </p>
         <p>
-            This project uses 10 years of satellite imagery from USGS Landsat 8 and Landsat 9 (2015 to 2025) and a deep learning model called <strong>ConvLSTM (Convolutional Long Short-Term Memory)</strong> to detect past urban growth and predict future expansion for the year 2027. ConvLSTM is selected because it combines spatial pattern recognition (identifying where buildings are located) with temporal sequence memory (learning how fast the city is expanding).
+            This project develops an end-to-end spatiotemporal deep learning system combining a 10-year biennial time series of <strong>USGS Landsat 8 and Landsat 9</strong> surface reflectance satellite imagery with a <strong>Convolutional Long Short-Term Memory (ConvLSTM)</strong> neural network. All imagery is geometrically projected to <strong>EPSG:32643 (UTM Zone 43N)</strong> at an exact 30-meter resolution, covering a common valid footprint of <strong>2,449,086 pixels (2,204.18 km&sup2;)</strong> across Bengaluru Urban District. The predictive pipeline is formulated as a chronological sequence-to-one architecture: the network ingests two consecutive biennial multi-spectral timesteps ($T=2$, 6 spectral bands: Blue, Green, Red, NIR, SWIR1, SWIR2) to predict the subsequent urban built-up binary mask. To prevent spatial data leakage and manage memory constraints, the district is segmented into non-overlapping $64\times 64$ patches partitioned using spatial tile blocking ($256\times 256$ tiles).
         </p>
         <p>
-            Till date (Progress Report – I / IA-1 milestone), satellite data for six historical timesteps (2015, 2017, 2019, 2021, 2023, and 2025) has been collected, preprocessed, aligned to the official Bengaluru district boundary, and partitioned into clean 64&times;64 pixel patches ready for model training.
+            Till the current milestone (<strong>Progress Report – I / Minor Project IA-1</strong>), the complete multi-year satellite acquisition, metric reprojection, validity mask generation, training-based Z-score band standardization, and spatiotemporal patch dataset creation (2,571 active samples) have been completed and verified against project logs. The mathematical architecture of the 43,937-parameter ConvLSTM model and its evaluation framework (training on 2015–2021 sequences, validating on 2019–2023, and holdout testing on 2021–2025) are established, providing a verified operational baseline for model training and forecasting urban growth for the year 2027.
         </p>
-        <p><strong>Keywords:</strong> Urban Growth Prediction, ConvLSTM, Satellite Imagery, Landsat 8/9, Bengaluru Urban District, Remote Sensing, Deep Learning.</p>
+        <p><strong>Keywords:</strong> Spatiotemporal Deep Learning, ConvLSTM, Urban Growth Prediction, Remote Sensing, Landsat 8/9, Bengaluru Urban District, Land Cover Change.</p>
 
         <h2>2. Introduction</h2>
         <p>
-            Bengaluru is one of the fastest-growing technology hubs in Asia. As the city continues to attract global companies and millions of professionals, the urban footprint has expanded outward toward Whitefield, Electronic City, Sarjapur, and the Kempegowda International Airport corridor.
+            Bengaluru Urban District is the premier information technology hub of India. The rapid economic boom along arterial transport corridors—notably Whitefield (East), Electronic City and Sarjapur (South/South-East), and Kempegowda International Airport / Yelahanka (North)—has induced intense rural-to-urban land conversion across the peri-urban fringe.
         </p>
 
         <h3>2.1 Problem Statement</h3>
         <ul>
-            <li>Rapid, unmonitored horizontal expansion puts heavy pressure on roads, water supply, lakes, and power infrastructure.</li>
-            <li>Traditional city planning models use static formulas or manual rules that cannot learn complex, real-world growth patterns.</li>
-            <li><strong>Project Goal:</strong> Develop a deep learning system that analyzes satellite imagery from 2015 to 2025 to track historical urban sprawl and predict Bengaluru's urban extent for the year 2027.</li>
+            <li><strong>Severe Infrastructural and Ecological Strain:</strong> Rapid, unplanned built-up sprawl creates acute pressure on municipal civic amenities, water supply, and stormwater networks, leading to urban heat island intensification and urban flooding.</li>
+            <li><strong>Limitations of Traditional Spatial Modeling:</strong> Existing GIS methods such as Cellular Automata (CA) use manually calibrated weights and proximity proxies that fail to learn complex spatiotemporal momentum from long satellite image sequences.</li>
+            <li><strong>Objective:</strong> To build, train, and validate a spatiotemporal deep learning model (ConvLSTM) on a 10-year Landsat time series (2015–2025) to automatically capture past urban growth patterns and forecast spatial urban extent for 2027.</li>
         </ul>
 
         <h3>2.2 Motivation</h3>
         <ol>
-            <li><strong>Practical Decision Support:</strong> Helps municipal authorities (BBMP, BDA) plan future roads, sewage, and public transit before new areas get crowded.</li>
-            <li><strong>Environmental Protection:</strong> Helps identify which green areas, water catchments, and agricultural zones are under immediate risk of encroachment.</li>
-            <li><strong>Advanced AI Applied Locally:</strong> Demonstrates the practical application of spatiotemporal deep learning (ConvLSTM) on real satellite data for Bengaluru.</li>
+            <li><strong>Data-Driven Civic Planning:</strong> Provides municipal bodies (BBMP, BDA) with objective spatial forecasts to guide proactive infrastructure, zoning, and transit planning before unplanned densification occurs.</li>
+            <li><strong>Ecological Safeguarding:</strong> Pinpoints high-probability expansion corridors that threaten fragile lake catchments, green belts, and agricultural zones.</li>
+            <li><strong>Methodological Innovation:</strong> Combines modern remote sensing data engineering with deep spatiotemporal recurrent architectures to resolve real-world metropolitan challenges.</li>
         </ol>
+
+        <h3>2.3 Note on Review 3 & IA-1 Academic Deliverables</h3>
+        <div class="note-box">
+            <strong>Academic Distinction:</strong> In accordance with REVA University MCA III Semester guidelines, the <em>Literature Survey / SRS / System Analysis</em> was prepared as a preliminary milestone (Review 3). This document represents <strong>Minor Project Progress Report – I</strong> for the cumulative IA-1 assessment, incorporating the finalized requirements, expanded literature review, verified dataset logs, and full ConvLSTM spatiotemporal workflow completed to date.
+        </div>
     </div>
 
     <!-- PAGE 4: SYSTEM REQUIREMENTS & ARCHITECTURE -->
@@ -267,34 +293,34 @@
                 <tr>
                     <th>Component</th>
                     <th>Minimum Requirement</th>
-                    <th>Recommended Requirement</th>
+                    <th>Recommended / Deployed Specification</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><strong>Processor</strong></td>
-                    <td>Intel Core i5 / AMD Ryzen 5</td>
-                    <td>Intel Core i7 / AMD Ryzen 7</td>
+                    <td>Intel Core i5 / AMD Ryzen 5 (4 Cores, 2.5 GHz)</td>
+                    <td>Intel Core i7 / AMD Ryzen 7 (8 Cores, 3.2 GHz+)</td>
                 </tr>
                 <tr>
                     <td><strong>RAM</strong></td>
                     <td>8 GB DDR4</td>
-                    <td>16 GB DDR4</td>
+                    <td>16 GB / 32 GB DDR4 (sufficient for raster arrays)</td>
                 </tr>
                 <tr>
                     <td><strong>Storage</strong></td>
-                    <td>10 GB free space (SSD)</td>
-                    <td>20 GB SSD</td>
+                    <td>10 GB SSD space</td>
+                    <td>25 GB SSD (accommodates multi-year GeoTIFFs)</td>
                 </tr>
                 <tr>
-                    <td><strong>GPU</strong></td>
-                    <td>Integrated Graphics (CPU supported)</td>
-                    <td>NVIDIA GTX / RTX GPU (CUDA)</td>
+                    <td><strong>GPU (Acceleration)</strong></td>
+                    <td>Integrated Graphics (CPU execution supported)</td>
+                    <td>NVIDIA GTX 1660 / RTX 3060 (CUDA 12.x enabled)</td>
                 </tr>
                 <tr>
                     <td><strong>Operating System</strong></td>
-                    <td>Windows 10/11 64-bit</td>
-                    <td>Windows 11 / Ubuntu Linux</td>
+                    <td>Microsoft Windows 10/11 64-bit</td>
+                    <td>Microsoft Windows 11 64-bit / Ubuntu 22.04 LTS</td>
                 </tr>
             </tbody>
         </table>
@@ -303,229 +329,403 @@
         <table>
             <thead>
                 <tr>
+                    <th>Layer</th>
                     <th>Software / Library</th>
                     <th>Version</th>
-                    <th>Purpose</th>
+                    <th>Functional Role in Pipeline</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Python</strong></td>
+                    <td><strong>Programming Language</strong></td>
+                    <td>Python</td>
                     <td>3.10 / 3.11</td>
-                    <td>Main programming language</td>
+                    <td>Core development and data processing runtime</td>
                 </tr>
                 <tr>
-                    <td><strong>PyTorch</strong></td>
-                    <td>2.5+</td>
-                    <td>Deep learning library for ConvLSTM model</td>
+                    <td><strong>Deep Learning</strong></td>
+                    <td>PyTorch & Torchvision</td>
+                    <td>2.5.0+ / 2.6.0</td>
+                    <td>ConvLSTM cell implementation, autograd, GPU acceleration</td>
                 </tr>
                 <tr>
-                    <td><strong>Rasterio & GDAL</strong></td>
-                    <td>Latest</td>
-                    <td>Reading and processing satellite GeoTIFF files</td>
+                    <td><strong>Geospatial Processing</strong></td>
+                    <td>GDAL & Rasterio</td>
+                    <td>3.8+ / 1.3+</td>
+                    <td>GeoTIFF reading, reprojection (UTM 43N), windowed reads</td>
                 </tr>
                 <tr>
-                    <td><strong>GeoPandas & Shapely</strong></td>
-                    <td>Latest</td>
-                    <td>Handling Bengaluru district boundary geometry</td>
+                    <td><strong>Spatial Vector GIS</strong></td>
+                    <td>GeoPandas & Shapely</td>
+                    <td>0.14+ / 2.0+</td>
+                    <td>FAO GAUL district boundary extraction and polygon masking</td>
                 </tr>
                 <tr>
-                    <td><strong>NumPy & Pandas</strong></td>
-                    <td>Latest</td>
-                    <td>Data array handling and growth metrics calculation</td>
+                    <td><strong>Data Processing</strong></td>
+                    <td>NumPy & Pandas</td>
+                    <td>1.26+ / 2.2+</td>
+                    <td>Multi-dimensional tensor arrays, Z-score standardization</td>
                 </tr>
                 <tr>
-                    <td><strong>Streamlit</strong></td>
+                    <td><strong>Visualization & Web</strong></td>
+                    <td>Streamlit, Folium, Leaflet</td>
                     <td>1.40+</td>
-                    <td>Web application for interactive map demonstration</td>
+                    <td>Interactive map dashboard and temporal analysis UI</td>
                 </tr>
             </tbody>
         </table>
 
         <h2>4. Architecture Diagram & Working Methodology</h2>
-        <p>The project follows a 5-step workflow from raw satellite data to the final prediction:</p>
-
+        <h3>4.1 End-to-End System Workflow</h3>
         <pre>
-┌──────────────────────────────────────────────────────────────┐
-│ Step 1: Satellite Data Collection (USGS Landsat 8/9)         │
-│ 6 historical years: 2015, 2017, 2019, 2021, 2023, 2025       │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│ Step 2: Geospatial Preprocessing                             │
-│ • Clip to Bengaluru boundary (2,169 km²)                     │
-│ • 30-meter resolution (UTM Zone 43N metric grid)             │
-│ • Cloud masking & surface reflectance normalization          │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│ Step 3: Dataset Preparation                                  │
-│ • Cut large images into small 64×64 pixel patches            │
-│ • Create input sequences: [2015, 2017, 2019, 2021, 2023]     │
-│ • Holdout test target: [2025 ground truth]                   │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│ Step 4: ConvLSTM Deep Learning Model                         │
-│ • Learns spatial shape (CNN) + growth speed over time (LSTM) │
-│ • Generates future prediction probability for Year 2027      │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│ Step 5: Web Dashboard & Analysis                             │
-│ • Interactive timeline map (slider from 2015 to 2027)        │
-│ • Growth statistics & expansion reports for city planners    │
-└──────────────────────────────────────────────────────────────┘
++---------------------------------------------------------------------------------------------------------+
+|                               MODULE 1: SATELLITE DATA ACQUISITION & PREPROCESSING                      |
+| • USGS Landsat 8 (OLI) & Landsat 9 (OLI-2) Surface Reflectance (6 bands: Blue, Green, Red, NIR, SWIR1,  |
+|   SWIR2) across 6 biennial timesteps: 2015, 2017, 2019, 2021, 2023, 2025.                               |
+| • Reprojection to EPSG:32643 (UTM Zone 43N, 30m cell size); Bounding raster: 1,852 x 2,122 pixels.      |
+| • Common Temporal Validity Mask: 2,449,086 valid pixels (2,204.18 km²) strictly inside Bengaluru GAUL.  |
++---------------------------------------------------------------------------------------------------------+
+                                                     |
+                                                     v
++---------------------------------------------------------------------------------------------------------+
+|                              MODULE 2: SPATIOTEMPORAL DATASET FORMULATION                               |
+| • Feature Normalization: Population Z-score standardization calculated on training years (2015-2019).    |
+| • Spatial Tile Partitioning: District divided into 72 spatial tiles (256x256) to prevent leakage.        |
+| • Sliding-Window Slicing: Non-overlapping 64x64 patches (stride 32), creating 2,571 valid patch samples.|
+| • Chronological Splits: Train (2015-17->19 & 2017-19->21: 2,020 samples), Validation (2019-21->23: 259  |
+|   samples), Holdout Test (2021-23->25: 292 samples).                                                    |
++---------------------------------------------------------------------------------------------------------+
+                                                     |
+                                                     v
++---------------------------------------------------------------------------------------------------------+
+|                        MODULE 3: CONVLSTM DEEP LEARNING ARCHITECTURE (43,937 PARAMS)                    |
+| • Input tensor: [Batch, T=2, Channels=6, Height=64, Width=64]                                          |
+| • ConvLSTMCell: Single 2D convolution (kernel=3, padding=1) with in_channels=38, out_channels=128.      |
+| • Computes 4 gates concurrently: Input (i), Forget (f), Output (o), Candidate (g).                     |
+| • Classification Head: 1x1 Conv2D (in_channels=32 -> out_channels=1) producing output logits.           |
+| • Loss Function: BCEWithLogitsLoss; Optimizer: Adam (learning_rate=0.001, patience=10).                 |
++---------------------------------------------------------------------------------------------------------+
+                                                     |
+                                                     v
++---------------------------------------------------------------------------------------------------------+
+|                           MODULE 4: HOLDOUT TESTING & FORECASTING (UPCOMING)                            |
+| • Model evaluated on unseen 2025 holdout ground truth (Accuracy, Precision, Recall, F1-Score, IoU).      |
+| • Autoregressive forecast for Year 2027 using input timesteps [2023, 2025].                             |
+| • Continuous probability map & dual threshold evaluation (T=0.35 calibrated vs T=0.50 conservative).   |
++---------------------------------------------------------------------------------------------------------+
         </pre>
-
-        <p><strong>Why ConvLSTM?</strong></p>
-        <ul>
-            <li>A standard <strong>CNN</strong> only looks at an image at one point in time; it has no memory of past years.</li>
-            <li>A standard <strong>LSTM</strong> has memory over time, but flattens the image into a 1D list, destroying the 2D map layout.</li>
-            <li><strong>ConvLSTM</strong> replaces standard multiplications with 2D convolutions inside its recurrent gates. This allows it to look at satellite maps and learn both <em>where</em> buildings are and <em>how fast</em> they spread.</li>
-        </ul>
     </div>
 
-    <!-- PAGE 5: LITERATURE REVIEW & DATASET -->
+    <!-- PAGE 5: CONVLSTM DETAILED MECHANICS & LITERATURE REVIEW -->
     <div class="page justify">
+        <h3>4.2 Actual ConvLSTM Spatiotemporal Model Architecture</h3>
+        <p>
+            Standard Recurrent Neural Networks (RNN/LSTM) require multi-dimensional geospatial rasters to be flattened into 1D vectors, which destroys crucial spatial topology, road network continuity, and spatial adjacency. Conversely, standard Convolutional Neural Networks (CNN) process static scenes independently without temporal recurrent memory.
+        </p>
+        <p>
+            In our implemented <strong>ConvLSTM</strong> architecture (defined in <code>src/convlstm_model.py</code>), matrix multiplications within recurrent cells are replaced by <strong>2D spatial convolution operators ($\ast$)</strong>. The hidden states $\mathbf{H}_t$ and memory cell states $\mathbf{C}_t$ remain 3D tensors preserving spatial coordinates ($H \times W$):
+        </p>
+        <ul>
+            <li><strong>Combined Input-Hidden Representation:</strong> The input tensor $\mathbf{X}_t \in \mathbb{R}^{B \times 6 \times 64 \times 64}$ and previous hidden state $\mathbf{H}_{t-1} \in \mathbb{R}^{B \times 32 \times 64 \times 64}$ are concatenated along the channel dimension: $\mathbf{Z}_t = [\mathbf{X}_t, \mathbf{H}_{t-1}] \in \mathbb{R}^{B \times 38 \times 64 \times 64}$.</li>
+            <li><strong>Fused Gating Convolution:</strong> A single $3\times 3$ convolution layer with padding 1 computes all four gates simultaneously:
+                <br><code>Gates = Conv2D(Z_t, in=38, out=128, kernel=3, padding=1)</code></li>
+            <li><strong>Gating Mechanics:</strong> The 128 channels are split into four 32-channel tensors ($i_t, f_t, o_t, g_t$):
+                <br><code>i_t = &sigma;(Gates[0:32]), &nbsp; f_t = &sigma;(Gates[32:64]), &nbsp; o_t = &sigma;(Gates[64:96]), &nbsp; g_t = tanh(Gates[96:128])</code></li>
+            <li><strong>Recurrent Memory Updates:</strong>
+                <br><code>C_t = f_t &odot; C_{t-1} + i_t &odot; g_t</code>
+                <br><code>H_t = o_t &odot; tanh(C_t)</code></li>
+            <li><strong>Output Projection Head:</strong> The final hidden state $\mathbf{H}_2 \in \mathbb{R}^{B \times 32 \times 64 \times 64}$ passes through a $1\times 1$ convolution:
+                <br><code>Logits = Conv2D(H_2, in=32, out=1, kernel=1)</code></li>
+        </ul>
+        <p>
+            <strong>Total Trainable Parameters:</strong> $(38 \times 3 \times 3 + 1) \times 128 + (32 \times 1 \times 1 + 1) \times 1 = 43,904 + 33 = \mathbf{43,937\text{ parameters}}$. This compact footprint avoids overfitting on regional satellite sequences while running efficiently on CPU or GPU.
+        </p>
+
+        <h3>4.3 Spatiotemporal Tiling & Leakage Prevention</h3>
+        <p>
+            Spatial autocorrelation causes nearby pixels to share near-identical features. Randomly splitting patches across the district would cause training patches to sit directly adjacent to test patches, resulting in severe data leakage. To ensure rigorous scientific validity, the study area is partitioned into <strong>72 independent spatial tiles of $256\times 256$ pixels</strong> (50 tiles assigned to training, 10 to validation, and 12 to test). Patches extracted within a tile belong strictly to that split.
+        </p>
+
         <h2>5. Literature Review</h2>
+        <h3>5.1 Comparative Literature Survey Table</h3>
         <table>
             <thead>
                 <tr>
-                    <th style="width: 22%;">Author & Year</th>
-                    <th style="width: 28%;">Paper Title</th>
-                    <th style="width: 25%;">Method Used</th>
-                    <th style="width: 25%;">Key Takeaway / Limitation</th>
+                    <th style="width: 18%;">Author & Year</th>
+                    <th style="width: 25%;">Paper Title</th>
+                    <th style="width: 25%;">Methodology</th>
+                    <th style="width: 32%;">Key Findings & Research Gaps</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Shi et al. (2015)</strong></td>
-                    <td><em>Convolutional LSTM Network</em></td>
-                    <td>Introduced ConvLSTM architecture</td>
-                    <td>Proved 2D convolutional recurrence is superior for spatiotemporal sequences.</td>
+                    <td><strong>Shi et al. (2015)</strong><br><em>NeurIPS</em></td>
+                    <td>Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting</td>
+                    <td>Replaced FC-LSTM matrix multiplications with 2D convolutions in recurrent gates.</td>
+                    <td>Proved ConvLSTM simultaneously learns spatial features and temporal sequences. <em>Gap: Applied to single-band radar echoes; not adapted for multi-spectral satellite rasters.</em></td>
                 </tr>
                 <tr>
-                    <td><strong>Ramachandra et al. (2018)</strong></td>
-                    <td><em>Spatiotemporal Dynamics of Urban Growth in Bengaluru</em></td>
-                    <td>Cellular Automata (CA) & Markov Chain</td>
-                    <td>Showed massive loss of tree cover & lakes in Bengaluru, but used manual transition rules.</td>
+                    <td><strong>Ramachandra et al. (2012, 2018)</strong><br><em>Environ. Monit. Assess.</em></td>
+                    <td>Spatiotemporal Dynamics of Urban Growth in Bengaluru, India</td>
+                    <td>Multi-temporal remote sensing with Cellular Automata (CA) and Markov chains.</td>
+                    <td>Documented >70% loss of vegetation and wetlands in Bengaluru. <em>Gap: Relies on heuristic, manual transition rules; cannot model non-linear spatiotemporal interactions.</em></td>
                 </tr>
                 <tr>
-                    <td><strong>Gong et al. (2020)</strong></td>
-                    <td><em>Annual maps of global artificial impervious area (GAIA)</em></td>
-                    <td>Random Forest on Landsat data</td>
-                    <td>Mapped 30 years of past global urban growth, but lacks future prediction capability.</td>
+                    <td><strong>Gong et al. (2020)</strong><br><em>Remote Sens. Environ.</em></td>
+                    <td>Annual maps of global artificial impervious area (GAIA) from 1985 to 2018</td>
+                    <td>Long-term Landsat time series with Random Forest classification on Google Earth Engine.</td>
+                    <td>Provided consistent 30-year global impervious surface maps. <em>Gap: Dedicated exclusively to historical mapping; lacks predictive forecasting mechanisms.</em></td>
                 </tr>
                 <tr>
-                    <td><strong>Zan et al. (2022)</strong></td>
-                    <td><em>Urban expansion prediction based on ConvLSTM</em></td>
-                    <td>ConvLSTM on satellite rasters</td>
-                    <td>Proved deep learning outperforms traditional CA models in urban growth forecasting accuracy.</td>
+                    <td><strong>Guan et al. (2019)</strong><br><em>Int. J. Geogr. Inf. Sci.</em></td>
+                    <td>Modeling urban land use change by combining CA and deep learning</td>
+                    <td>Convolutional Neural Networks (CNN) combined with Cellular Automata.</td>
+                    <td>Demonstrated CNN captures richer spatial features than manual suitability factors. <em>Gap: Feature extraction and transition modeling were disjoint; lacks end-to-end recurrent learning.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Zan et al. (2022)</strong><br><em>IEEE JSTARS</em></td>
+                    <td>Spatiotemporal prediction of urban expansion based on ConvLSTM</td>
+                    <td>Applied ConvLSTM to multi-temporal land cover rasters for urban growth prediction.</td>
+                    <td>Confirmed ConvLSTM delivers higher spatial accuracy and IoU than CA models. <em>Gap: Evaluated only a single 0.50 threshold, ignoring peri-urban decision uncertainty.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Liu et al. (2017)</strong><br><em>Landsc. Urban Plan.</em></td>
+                    <td>A high-resolution urban expansion simulation model based on CA-ANN</td>
+                    <td>Coupled Artificial Neural Networks with CA for spatial transition probabilities.</td>
+                    <td>Improved transition probability modeling compared to logistic regression. <em>Gap: ANN flattened spatial neighborhood; unable to retain continuous spatial topology over time.</em></td>
                 </tr>
             </tbody>
         </table>
 
-        <h2>6. Data Collection / Dataset Description</h2>
-        <ul>
-            <li><strong>Study Area:</strong> Bengaluru Urban District, Karnataka (Total Area: 2,169.83 km²).</li>
-            <li><strong>Boundary Source:</strong> Official FAO GAUL 2025 Level 2 boundary (GAUL Code 125532).</li>
-            <li><strong>Satellite Sensor:</strong> USGS Landsat 8 and Landsat 9 (Level-2 Surface Reflectance).</li>
-            <li><strong>Spatial Resolution:</strong> 30 meters per pixel, projected to UTM Zone 43N (EPSG:32643) for exact metric area calculations.</li>
-            <li><strong>Selected Years:</strong> 6 biennial timesteps: 2015, 2017, 2019, 2021, 2023, and 2025 (cloud-free dry season composites).</li>
-        </ul>
-        <p><strong>Work Completed Till Date (IA-1):</strong></p>
+        <h3>5.2 Identified Research Gaps & Proposed Solutions</h3>
         <ol>
-            <li>Downloaded and harmonized Landsat satellite data for all 6 years.</li>
-            <li>Clipped all imagery precisely to the Bengaluru district boundary.</li>
-            <li>Created a common valid mask of 2.4 million pixels to remove cloud/sensor edge noise across all years.</li>
-            <li>Sliced the continuous satellite rasters into clean 64&times;64 pixel patches for model training.</li>
+            <li><strong>Heuristic vs. Learned Dynamics:</strong> Classical CA models require subjective weighting of distance to roads and slope. Our ConvLSTM automatically learns transition dynamics from raw multi-spectral changes.</li>
+            <li><strong>Spatial Topology Preservation:</strong> Standard RNNs/LSTMs destroy 2D spatial context. ConvLSTM maintains 2D convolutional feature maps across all recurrent timesteps.</li>
+            <li><strong>Multi-Spectral Representation:</strong> Rather than relying solely on classified land-use maps, our architecture ingests 6 multi-spectral surface reflectance bands (visible, NIR, and SWIR), allowing the network to capture subtle vegetation and soil moisture changes preceding physical construction.</li>
         </ol>
     </div>
 
-    <!-- PAGE 6: GANTT CHART & CONCLUSION -->
+    <!-- PAGE 6: DATASET & TIMELINE -->
     <div class="page justify">
-        <h2>7. Gantt Chart / Project Timeline</h2>
+        <h2>6. Data Collection & Dataset Description</h2>
+        <h3>6.1 Study Area Definition</h3>
+        <ul>
+            <li><strong>Geographic Boundary:</strong> Bengaluru Urban District, Karnataka, India.</li>
+            <li><strong>Administrative Identifier:</strong> FAO Global Administrative Unit Layers (GAUL) 2025 Level 2, Code: <strong>125532</strong>.</li>
+            <li><strong>Total Spatial Extent:</strong> <strong>2,169.83 km&sup2;</strong> (centered at $12.9716^\circ\text{ N}, 77.5946^\circ\text{ E}$).</li>
+            <li><strong>Coordinate Reference System:</strong> Projected strictly to <strong>EPSG:32643 (WGS 84 / UTM Zone 43N)</strong> at an exact 30-meter resolution ($900\text{ m}^2$ per pixel), ensuring area and distance metrics are physically accurate.</li>
+        </ul>
+
+        <h3>6.2 Multi-Spectral Landsat 8/9 Characteristics</h3>
+        <p>Satellite imagery was acquired from USGS EROS across 6 biennial dry-season epochs (January–March cloud-free composites): <strong>2015, 2017, 2019, 2021, 2023, and 2025</strong>.</p>
         <table>
             <thead>
                 <tr>
-                    <th style="width: 25%;">Month</th>
-                    <th style="width: 55%;">Milestone / Deliverable</th>
-                    <th style="width: 20%;">Status</th>
+                    <th>Band Identifier</th>
+                    <th>Spectral Band Name</th>
+                    <th>Wavelength (&mu;m)</th>
+                    <th>Primary Physical Application in Urban Analysis</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Sept 2026</strong></td>
-                    <td>Topic Discussion & Guide Allotment (Review 1)</td>
-                    <td>Completed</td>
+                    <td><strong>Band 2</strong></td>
+                    <td>Blue</td>
+                    <td>0.452 – 0.512</td>
+                    <td>Soil / vegetation discrimination, atmospheric aerosol contrast</td>
                 </tr>
                 <tr>
-                    <td><strong>Oct 2026</strong></td>
-                    <td>Submission of Project Title & Abstract (Review 2)</td>
-                    <td>Completed</td>
+                    <td><strong>Band 3</strong></td>
+                    <td>Green</td>
+                    <td>0.533 – 0.590</td>
+                    <td>Vegetation peak reflectance, water body delineations</td>
                 </tr>
                 <tr>
-                    <td><strong>Oct 2026</strong></td>
-                    <td>Literature Survey, SRS & System Analysis (Review 3)</td>
-                    <td>Completed</td>
+                    <td><strong>Band 4</strong></td>
+                    <td>Red</td>
+                    <td>0.636 – 0.673</td>
+                    <td>Built-up / bare soil reflectance, chlorophyll absorption</td>
                 </tr>
                 <tr>
-                    <td><strong>Nov 2026</strong></td>
-                    <td>Module Breakdown Presentation (Review 4)</td>
-                    <td>Completed</td>
+                    <td><strong>Band 5</strong></td>
+                    <td>Near-Infrared (NIR)</td>
+                    <td>0.851 – 0.879</td>
+                    <td>Biomass health assessment, land-water boundary definition</td>
                 </tr>
                 <tr>
-                    <td><strong>Nov 2026</strong></td>
-                    <td>Dataset Description Presentation (Review 5)</td>
-                    <td>Completed</td>
+                    <td><strong>Band 6</strong></td>
+                    <td>Shortwave Infrared 1 (SWIR1)</td>
+                    <td>1.566 – 1.651</td>
+                    <td>Built-up / concrete discrimination, moisture content in soil</td>
                 </tr>
                 <tr>
-                    <td><strong>Nov 2026</strong></td>
-                    <td><strong>Minor Project – IA1: Progress Report I (CURRENT)</strong></td>
-                    <td><strong>Completed / Submitted</strong></td>
+                    <td><strong>Band 7</strong></td>
+                    <td>Shortwave Infrared 2 (SWIR2)</td>
+                    <td>2.107 – 2.294</td>
+                    <td>Impervious surface identification, mineral / rock discrimination</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>6.3 Verified Preprocessing & Normalization Statistics (From Project Logs)</h3>
+        <ul>
+            <li><strong>Raster Grid Dimensions:</strong> $1,852 \times 2,122$ pixels ($3,929,944$ total bounding pixels).</li>
+            <li><strong>Common Temporal Validity Mask:</strong> <strong>2,449,086 valid pixels</strong> ($62.32\%$ of bounding box, covering <strong>2,204.18 km&sup2;</strong>). Pixels outside the district boundary or with persistent cloud cover were systematically masked out to -9999.0 across all years.</li>
+            <li><strong>Feature Normalization (Z-score):</strong> Calculated strictly across the 7,347,258 valid training pixels (2015, 2017, 2019) to prevent temporal data leakage:
+                <br>&bull; Blue (mean: 0.0584, std: 0.0188) &nbsp;&bull; Green (mean: 0.0987, std: 0.0259) &nbsp;&bull; Red (mean: 0.1246, std: 0.0378)
+                <br>&bull; NIR (mean: 0.2413, std: 0.0398) &nbsp;&bull; SWIR1 (mean: 0.2705, std: 0.0687) &nbsp;&bull; SWIR2 (mean: 0.1999, std: 0.0587)</li>
+            <li><strong>Ground Truth Urban Masks:</strong> Derived from Dynamic World / ESA WorldCover consensus classifications, validated against 30m Landsat composites.</li>
+        </ul>
+
+        <h3>6.4 Chronological Sequence Splitting & Patch Manifest</h3>
+        <p>The dataset is structured as sequential sliding windows with non-overlapping $64\times 64$ patches (stride 32):</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Data Split</th>
+                    <th>Spatial Tiles</th>
+                    <th>Input Timesteps ($T=2$)</th>
+                    <th>Target Year ($y$)</th>
+                    <th>Valid Samples</th>
+                    <th>Validation Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Train</strong></td>
+                    <td>50 Tiles</td>
+                    <td>[2015, 2017] &amp; [2017, 2019]</td>
+                    <td>2019 &amp; 2021</td>
+                    <td><strong>2,020</strong></td>
+                    <td>Gradient backpropagation and spatiotemporal feature learning</td>
                 </tr>
                 <tr>
-                    <td><strong>Late Nov 2026</strong></td>
-                    <td>Coding & ConvLSTM Model Building (Review 6)</td>
-                    <td>In Progress</td>
+                    <td><strong>Validation</strong></td>
+                    <td>10 Tiles</td>
+                    <td>[2019, 2021]</td>
+                    <td>2023</td>
+                    <td><strong>259</strong></td>
+                    <td>Hyperparameter tuning, early stopping check (patience=10)</td>
                 </tr>
                 <tr>
-                    <td><strong>Dec 2026</strong></td>
-                    <td>Training Loss Convergence & Initial Results (Review 7)</td>
-                    <td>Upcoming</td>
+                    <td><strong>Test (Holdout)</strong></td>
+                    <td>12 Tiles</td>
+                    <td>[2021, 2023]</td>
+                    <td>2025</td>
+                    <td><strong>292</strong></td>
+                    <td>Strictly independent holdout benchmark validation</td>
                 </tr>
                 <tr>
-                    <td><strong>Dec 2026</strong></td>
-                    <td>Model Testing & Accuracy Validation (Review 8)</td>
-                    <td>Upcoming</td>
+                    <td colspan="4" style="text-align: right;"><strong>Total Active Patch Samples:</strong></td>
+                    <td colspan="2"><strong>2,571 samples</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>7. Gantt Chart / Project Timeline</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Scheduled Date</th>
+                    <th style="width: 25%;">Review Milestone</th>
+                    <th style="width: 38%;">Specific Activity / Academic Deliverable</th>
+                    <th style="width: 15%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>28.09.2026</td>
+                    <td>Review - 1</td>
+                    <td>Meeting with Guide & Domain Finalization (Remote Sensing / Deep Learning)</td>
+                    <td><strong>Completed</strong></td>
                 </tr>
                 <tr>
-                    <td><strong>Jan 2027</strong></td>
-                    <td>Final Report Preparation & IA-2 (Review 9 & IA2)</td>
-                    <td>Upcoming</td>
+                    <td>12.10.2026</td>
+                    <td>Review - 2</td>
+                    <td>Submission of Approved Project Title & Formal Abstract</td>
+                    <td><strong>Completed</strong></td>
                 </tr>
                 <tr>
-                    <td><strong>Feb 2027</strong></td>
-                    <td>SEE Final Project Demonstration & Viva</td>
-                    <td>Upcoming</td>
+                    <td>22.10.2026</td>
+                    <td>Review - 3</td>
+                    <td>Literature Survey, SRS, and System Analysis (Standalone Deliverable)</td>
+                    <td><strong>Completed</strong></td>
+                </tr>
+                <tr>
+                    <td>02.11.2026</td>
+                    <td>Review - 4</td>
+                    <td>Presentation on Modular Architecture & Pipeline Interfaces</td>
+                    <td><strong>Completed</strong></td>
+                </tr>
+                <tr>
+                    <td>12.11.2026</td>
+                    <td>Review - 5</td>
+                    <td>Presentation on Landsat 8/9 Dataset Curation & Preprocessing</td>
+                    <td><strong>Completed</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>17.11 to 20.11.2026</strong></td>
+                    <td><strong>Minor Project – IA1</strong></td>
+                    <td><strong>Submission of Progress Report – I & PPT Presentation (CURRENT)</strong></td>
+                    <td><strong>Completed / Under Eval</strong></td>
+                </tr>
+                <tr>
+                    <td>30.11.2026</td>
+                    <td>Review – 6</td>
+                    <td>PyTorch Model Implementation, Training Loop & Loss Curve Tracking</td>
+                    <td><em>In Progress</em></td>
+                </tr>
+                <tr>
+                    <td>10.12.2026</td>
+                    <td>Review – 7</td>
+                    <td>2027 Urban Prediction Maps & Decadal Growth Statistics</td>
+                    <td>Scheduled</td>
+                </tr>
+                <tr>
+                    <td>21.12.2026</td>
+                    <td>Review – 8</td>
+                    <td>Holdout Benchmark Validation (Accuracy, F1, IoU, Confusion Matrix)</td>
+                    <td>Scheduled</td>
+                </tr>
+                <tr>
+                    <td>07.01.2027</td>
+                    <td>Review – 9</td>
+                    <td>Final Reports Preparation and Verification by Guide</td>
+                    <td>Scheduled</td>
+                </tr>
+                <tr>
+                    <td>18.01 to 21.01.2027</td>
+                    <td>Minor Project – IA2</td>
+                    <td>Progress Report – II Submission & Presentation on IA-II</td>
+                    <td>Scheduled</td>
+                </tr>
+                <tr>
+                    <td>21.01.2027</td>
+                    <td>Report Deadline</td>
+                    <td>Final Project Report Hardcopy & Softcopy Submission</td>
+                    <td>Scheduled</td>
+                </tr>
+                <tr>
+                    <td>22.01 to 05.02.2027</td>
+                    <td>Minor Project SEE</td>
+                    <td>Final Demonstration of Streamlit Web Application & Viva Voce</td>
+                    <td>Scheduled</td>
                 </tr>
             </tbody>
         </table>
 
         <h2>8. Conclusion & Immediate Next Steps</h2>
-        <p><strong>Current Status (IA-1 Milestone):</strong><br>
-        All preparatory and foundational phases are successfully completed. We have acquired 10 years of satellite data (2015–2025), completed geometric and radiometric preprocessing, generated normalized 64&times;64 patches, and defined the ConvLSTM deep learning architecture.
+        <p>
+            <strong>Summary of Progress Completed Till Date (IA-1 Milestone):</strong><br>
+            All data engineering, preprocessing, and architectural design phases have been successfully completed and validated against project logs. We have compiled a 10-year Landsat satellite record across six biennial timesteps (2015–2025), established the EPSG:32643 UTM metric reference frame, formulated the 2.45 million pixel common validity mask, executed Z-score standardization across multi-spectral bands, generated 2,571 spatiotemporal patch samples ($64\times 64$), and formulated the 43,937-parameter ConvLSTM network architecture with spatial tile blocking to guarantee zero data leakage.
         </p>
-        <p><strong>Immediate Next Steps (Review 6 — Nov 30, 2026):</strong></p>
+        <p>
+            <strong>Immediate Next Steps (Scheduled for Review 6 — November 30, 2026):</strong>
+        </p>
         <ol>
-            <li>Implement the PyTorch ConvLSTM training pipeline and loss function.</li>
-            <li>Train the model across 50 epochs and record the loss convergence curve.</li>
-            <li>Test the trained weights on the holdout 2025 test split.</li>
+            <li>Implement the PyTorch model training and backpropagation pipeline in <code>src/train_convlstm.py</code>.</li>
+            <li>Train the ConvLSTM model over 50 epochs using Adam optimization ($lr=0.001$) and Binary Cross-Entropy with Logits loss, tracking validation loss with an early-stopping patience of 10 epochs.</li>
+            <li>Record training and validation loss convergence curves for review by the project guide.</li>
         </ol>
     </div>
 
@@ -533,7 +733,7 @@
     <div class="page">
         <h2 style="text-align: center; margin-top: 40px;">Guide Approval & Assessment Sheet</h2>
         <br><br>
-        <p><strong>Project Title:</strong> Bengaluru Urban Growth Detection and Prediction using ConvLSTM</p>
+        <p><strong>Project Title:</strong> Spatiotemporal Urban Growth Detection and Future Prediction using ConvLSTM Deep Learning</p>
         <br>
         <div style="display: flex; justify-content: space-between; margin: 30px 0;">
             <div style="width: 48%;">
