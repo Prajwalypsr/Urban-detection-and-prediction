@@ -1,211 +1,464 @@
 """
 URBAN SCOPE — BENGALURU
-Timeline-Driven Urban Growth Detection & Prediction Experience
-Map-first interactive interface powered by multi-spectral Earth observation and ConvLSTM deep learning.
+Autonomous Geospatial Urban Growth Intelligence Engine
+Interactive map-first platform powered by Earth observation and ConvLSTM deep learning.
+Enterprise-tier, minimal, dark-mode design for urban planners and executive stakeholders.
 """
 
 from pathlib import Path
 import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 import streamlit.components.v1 as components
 
 # Import modular components
 from data_loader import (
     ROOT_DIR,
-    load_phase5_area_statistics,
+    load_historical_stats,
     load_phase5_both_thresholds,
     load_phase5_growth_rates,
-    load_phase5_probability_distribution,
     load_phase5_spatial_quadrants,
     load_phase5_spatial_rings,
-    load_phase5_threshold_sensitivity_bins,
 )
 from timeline_map import generate_timeline_map_html
 from ui_components import (
     inject_custom_css,
     render_image_safe,
+    render_platform_header,
 )
 
 # ============================================================
-# PAGE CONFIGURATION
+# PAGE CONFIGURATION (Streamlined, Executive)
 # ============================================================
 st.set_page_config(
-    page_title="Urban Scope | Bengaluru Time Machine",
-    page_icon="🏙️",
+    page_title="Urban Scope | Bengaluru Geospatial AI",
+    page_icon="🛰️",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
-# Inject refined Urban Scope styling
+# Inject luxury dark enterprise CSS
 inject_custom_css()
 
 # ============================================================
-# SIDEBAR CONTROLS & TIME-MACHINE GUIDE
+# EXECUTIVE SIDEBAR (Clean & Functional)
 # ============================================================
 with st.sidebar:
-    st.markdown('<div class="brand-badge">GEOSPATIAL TIME MACHINE</div>', unsafe_allow_html=True)
-    st.markdown("## URBAN SCOPE")
-    st.caption("BENGALURU · URBAN GROWTH DETECTION & PREDICTION")
-    st.divider()
-
-    st.markdown("### 🕹️ How to Explore")
     st.markdown(
         """
-        - **Drag Backward:** Explore Bengaluru's historical urban expansion from 2015 to 2025.
-        - **Drag Forward:** Watch the ConvLSTM predicted future through 2027.
-        - **Click ▶ Play:** Watch an automated 60fps growth timelapse of the metropolis.
-        - **Corridor Zoom:** Quickly focus on Whitefield, Electronic City, or the Airport Corridor.
-        - **Scenarios:** Toggle between Calibrated (0.35) and Conservative (0.50) forecast thresholds directly in the map HUD.
+        <div style="padding: 10px 0 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-size: 0.72rem; font-weight: 700; color: #00F2FE; letter-spacing: 0.1em; text-transform: uppercase;">
+                ENTERPRISE GEOSPATIAL AI
+            </div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; margin-top: 2px;">
+                URBAN SCOPE
+            </div>
+            <div style="font-size: 0.8rem; color: #94A3B8;">v3.2 · Bengaluru Metropolitan Region</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### 🌐 District Profile")
+    st.markdown(
+        """
+        - **Territory:** Bengaluru Urban District
+        - **Total Scope:** 2,204.18 km²
+        - **Spatial Res:** 30m × 30m per pixel
+        - **EO Satellites:** Landsat 8/9 & Dynamic World
+        - **Temporal Span:** 2015 – 2027 (12-Year Arc)
         """
     )
     st.divider()
 
-    st.markdown("### District Specifications")
-    st.markdown("- **Study Area:** 2,204.18 km²")
-    st.markdown("- **Resolution:** 30m × 30m (Landsat)")
-    st.markdown("- **CRS:** EPSG:32643 (UTM 43N)")
-    st.markdown("- **Valid Grid:** 2,449,086 px (100% cloud-free)")
-    st.divider()
+    st.markdown("### 📑 Deliverables & Reports")
+    report_pdf = ROOT_DIR / "Reports/Urban_Growth_IA1_Progress_Report.pdf"
+    if report_pdf.exists():
+        with open(report_pdf, "rb") as f:
+            st.download_button(
+                label="📥 Download IA-1 Academic Report (PDF)",
+                data=f.read(),
+                file_name="Urban_Growth_IA1_Progress_Report.pdf",
+                mime="application/pdf",
+                use_container_width=True,
+            )
 
-    with st.expander("ℹ️ About the ConvLSTM Model"):
-        st.markdown(
-            """
-            **Spatio-Temporal Deep Learning**
-            - **Architecture:** PyTorch ConvLSTM (43,937 trainable parameters).
-            - **Input Sequence:** 2 consecutive bi-annual Landsat composites (6 multi-spectral bands at 30m).
-            - **Target:** Next-epoch binary built-up footprint.
-            
-            **Holdout Benchmark (2025 Test Set):**
-            - **Accuracy:** 88.33%
-            - **Precision:** 95.58% (Spurious false sprawl < 4.5%)
-            - **Recall:** 81.65%
-            - **F1-Score:** 88.07%
-            - **IoU (Jaccard):** 78.68%
-            
-            *High precision ensures the model rarely hallucinates false urban expansion into rural green space.*
-            """
+    handover_zip = ROOT_DIR / "Urban_Growth_Project_Handover.zip"
+    if handover_zip.exists():
+        with open(handover_zip, "rb") as f:
+            st.download_button(
+                label="📦 Download Complete Handover Package",
+                data=f.read(),
+                file_name="Urban_Growth_Project_Handover.zip",
+                mime="application/zip",
+                use_container_width=True,
+            )
+
+    st.divider()
+    st.caption("Developed with PyTorch, Leaflet, Rasterio & Streamlit")
+
+
+# ============================================================
+# TOP EXECUTIVE BRAND BAR
+# ============================================================
+render_platform_header(subtitle="Decadal Spatio-Temporal Earth Observation & ConvLSTM Deep Learning Sprawl Forecasting")
+
+# ============================================================
+# HERO SECTION: INTERACTIVE 60FPS GEOSPATIAL CANVAS
+# ============================================================
+timeline_html = generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35)
+components.html(timeline_html, height=720, scrolling=False)
+
+# ============================================================
+# EXECUTIVE KPI DECK (4 High-Impact Strategic Indicators)
+# ============================================================
+kpi1, kpi2, kpi3, kpi4 = st.columns(4)
+
+with kpi1:
+    st.metric(
+        label="2025 Observed Footprint",
+        value="1,066.69 km²",
+        delta="+310.45 km² (+41.1% Decadal Sprawl)",
+    )
+
+with kpi2:
+    st.metric(
+        label="Peak Expansion Velocity",
+        value="46.42 km²/yr",
+        delta="+92.84 km² Added (2023–2025 Surge)",
+    )
+
+with kpi3:
+    st.metric(
+        label="Dominant Sprawl Engine",
+        value="South-East Corridor",
+        delta="31.33% of Total New Urbanization",
+    )
+
+with kpi4:
+    st.metric(
+        label="2027 Forecast Footprint",
+        value="1,097.41 km²",
+        delta="+30.72 km² Projected (θ = 0.35)",
+    )
+
+st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
+
+# ============================================================
+# STRATEGIC INTELLIGENCE DECK (Interactive Plotly Visualizations)
+# ============================================================
+tab_dynamics, tab_corridors, tab_governance = st.tabs([
+    "📈 Decadal Expansion Dynamics & Velocities",
+    "🧭 Spatial Corridor & Radial Belt Breakdown",
+    "🎯 AI Forecast Scenarios & Model Reliability",
+])
+
+# ------------------------------------------------------------
+# TAB 1: DECADAL EXPANSION DYNAMICS & VELOCITY
+# ------------------------------------------------------------
+with tab_dynamics:
+    col_t1, col_t2 = st.columns([1.6, 1])
+
+    with col_t1:
+        # Load growth trajectory & intervals
+        df_hist = load_historical_stats()
+        
+        # Build Dual-Axis Interactive Plotly Chart
+        fig_dyn = make_subplots(
+            rows=1, cols=1,
+            specs=[[{"secondary_y": True}]],
         )
 
-    st.caption("Urban Scope v3.0 · Time Machine Edition")
+        # 1. Total Built-up Extent Line + Area Fill
+        years = [2015, 2017, 2019, 2021, 2023, 2025, 2027]
+        extents = [756.24, 802.01, 860.18, 904.89, 973.85, 1066.69, 1097.41]
+        
+        # Historical solid segment
+        fig_dyn.add_trace(
+            go.Scatter(
+                x=years[:6],
+                y=extents[:6],
+                name="Observed Built-up (km²)",
+                mode="lines+markers",
+                line=dict(color="#00F2FE", width=3),
+                marker=dict(size=8, color="#00F2FE"),
+                fill="tozeroy",
+                fillcolor="rgba(0, 242, 254, 0.08)",
+                hovertemplate="<b>Year %{x}</b><br>Observed Built-up: %{y:.2f} km²<extra></extra>",
+            ),
+            secondary_y=False,
+        )
 
+        # Predicted dashed segment (2025 to 2027)
+        fig_dyn.add_trace(
+            go.Scatter(
+                x=[2025, 2027],
+                y=[1066.69, 1097.41],
+                name="2027 AI Forecast",
+                mode="lines+markers",
+                line=dict(color="#F59E0B", width=3, dash="dot"),
+                marker=dict(size=8, color="#F59E0B"),
+                hovertemplate="<b>Year %{x}</b><br>Projected Built-up: %{y:.2f} km²<extra></extra>",
+            ),
+            secondary_y=False,
+        )
+
+        # 2. Biennial Added Sprawl Bars on Secondary Y-Axis
+        intervals = ["'15-'17", "'17-'19", "'19-'21", "'21-'23", "'23-'25", "'25-'27*"]
+        deltas = [45.77, 58.17, 44.71, 68.96, 92.84, 30.72]
+        bar_colors = ["#38BDF8", "#38BDF8", "#64748B", "#38BDF8", "#FF3B69", "#F59E0B"]
+
+        fig_dyn.add_trace(
+            go.Bar(
+                x=years,
+                y=deltas,
+                name="Net Sprawl Added (km²)",
+                marker_color=bar_colors,
+                opacity=0.65,
+                width=0.9,
+                hovertemplate="<b>Period %{x}</b><br>Added Sprawl: +%{y:.2f} km²<extra></extra>",
+            ),
+            secondary_y=True,
+        )
+
+        # Dark theme layout for Plotly
+        fig_dyn.update_layout(
+            title="<b>Bengaluru Decadal Urban Growth (2015–2025) & ConvLSTM Projection (2027)</b>",
+            title_font=dict(color="#F8FAFC", size=15),
+            paper_bgcolor="#0F1523",
+            plot_bgcolor="#0F1523",
+            font=dict(family="Plus Jakarta Sans", color="#94A3B8"),
+            hovermode="x unified",
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.04,
+                xanchor="right",
+                x=1,
+                font=dict(color="#CBD5E1", size=11),
+            ),
+            margin=dict(l=40, r=40, t=50, b=40),
+            height=380,
+        )
+
+        fig_dyn.update_xaxes(
+            title_text="Observation Year",
+            gridcolor="rgba(255, 255, 255, 0.05)",
+            tickvals=years,
+            ticktext=["2015", "2017", "2019", "2021", "2023", "2025", "2027 [AI]"],
+        )
+        fig_dyn.update_yaxes(
+            title_text="Total Built-up Extent (km²)",
+            title_font=dict(color="#00F2FE"),
+            gridcolor="rgba(255, 255, 255, 0.05)",
+            secondary_y=False,
+            range=[600, 1200],
+        )
+        fig_dyn.update_yaxes(
+            title_text="Biennial Added Sprawl (km²)",
+            title_font=dict(color="#FF3B69"),
+            gridcolor="transparent",
+            secondary_y=True,
+            range=[0, 120],
+        )
+
+        st.plotly_chart(fig_dyn, use_container_width=True)
+
+    with col_t2:
+        st.markdown(
+            """
+            <div class="glass-card" style="height: 380px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="font-size: 0.75rem; font-weight: 700; color: #00F2FE; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
+                        STRATEGIC TRAJECTORY INSIGHTS
+                    </div>
+                    <h3 style="margin-top: 0; font-size: 1.15rem; color: #FFFFFF;">The Decadal Acceleration Cycle</h3>
+                    <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6; margin-bottom: 12px;">
+                        Between 2015 and 2025, Bengaluru transformed from <b>34.31%</b> built-up coverage to <b>48.39%</b>, absorbing 
+                        <b>310.45 km²</b> of former greenfield and agricultural terrain.
+                    </p>
+                    <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px;">
+                            <span style="color: #CBD5E1;">Pre-Pandemic Linear Trend (2015–19)</span>
+                            <span style="color: #38BDF8; font-weight: 700;">25.9 km²/yr</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px;">
+                            <span style="color: #CBD5E1;">Pandemic Moderation (2019–21)</span>
+                            <span style="color: #64748B; font-weight: 700;">22.4 km²/yr</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                            <span style="color: #CBD5E1;">Post-Pandemic Boom (2023–25)</span>
+                            <span style="color: #FF3B69; font-weight: 700;">46.4 km²/yr</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size: 0.78rem; color: #64748B; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;">
+                    ⚡ <b>Key Finding:</b> Post-2023 urbanization velocity accelerated by <b>+108%</b> relative to the pandemic baseline.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+# ------------------------------------------------------------
+# TAB 2: SPATIAL CORRIDOR & RADIAL EXPANSION BELTS
+# ------------------------------------------------------------
+with tab_corridors:
+    col_c1, col_c2 = st.columns(2)
+
+    with col_c1:
+        # Directional Quadrants Data
+        quad_df = load_phase5_spatial_quadrants()
+        if quad_df is not None:
+            fig_quad = px.bar(
+                quad_df,
+                x="newly_urbanized_km2",
+                y="quadrant",
+                orientation="h",
+                text="share_of_total_new_urbanization_pct",
+                color="newly_urbanized_km2",
+                color_continuous_scale=["#38BDF8", "#00F2FE", "#F59E0B", "#FF3B69"],
+                title="<b>Sprawl Absorption by Directional Corridor (2015–2025)</b>",
+            )
+            fig_quad.update_traces(
+                texttemplate="%{text:.1f}% share (%{x:.1f} km²)",
+                textposition="inside",
+                insidetextanchor="middle",
+                marker_line_width=0,
+            )
+            fig_quad.update_layout(
+                paper_bgcolor="#0F1523",
+                plot_bgcolor="#0F1523",
+                font=dict(family="Plus Jakarta Sans", color="#94A3B8"),
+                coloraxis_showscale=False,
+                margin=dict(l=20, r=20, t=50, b=30),
+                height=350,
+                xaxis_title="Newly Urbanized Terrain (km²)",
+                yaxis_title="",
+            )
+            fig_quad.update_xaxes(gridcolor="rgba(255,255,255,0.05)")
+            fig_quad.update_yaxes(gridcolor="rgba(255,255,255,0.05)")
+            st.plotly_chart(fig_quad, use_container_width=True)
+
+            st.caption("🏆 **South-East (SE)** absorbed 107.60 km² (Sarjapur, Electronic City, Bellandur), followed by **North-West (NW)** at 91.27 km² (Peenya, Yelahanka).")
+
+    with col_c2:
+        # Radial Concentric Rings Data
+        rings_df = load_phase5_spatial_rings()
+        if rings_df is not None:
+            fig_ring = px.pie(
+                rings_df,
+                values="newly_urbanized_km2",
+                names="radial_zone",
+                hole=0.6,
+                color="radial_zone",
+                color_discrete_map={
+                    "Urban Core (0-10 km)": "#64748B",
+                    "Intermediate Periphery (10-20 km)": "#00F2FE",
+                    "Outer Peri-Urban Fringe (>20 km)": "#F59E0B",
+                },
+                title="<b>Absorption Across Concentric Radial Belts</b>",
+            )
+            fig_ring.update_traces(
+                textinfo="percent+label",
+                textfont=dict(size=12, color="#FFFFFF"),
+                marker=dict(line=dict(color="#0F1523", width=2)),
+            )
+            fig_ring.update_layout(
+                paper_bgcolor="#0F1523",
+                plot_bgcolor="#0F1523",
+                font=dict(family="Plus Jakarta Sans", color="#94A3B8"),
+                showlegend=False,
+                margin=dict(l=20, r=20, t=50, b=30),
+                height=350,
+            )
+            st.plotly_chart(fig_ring, use_container_width=True)
+
+            st.caption("🎯 **Intermediate Belt (10–20 km)** is the metropolitan engine (54.7% of all sprawl), while the **Outer Belt (>20 km)** absorbed 40.4%.")
+
+
+# ------------------------------------------------------------
+# TAB 3: AI SCENARIO MODELING & MODEL GOVERNANCE
+# ------------------------------------------------------------
+with tab_governance:
+    col_g1, col_g2 = st.columns([1.2, 1])
+
+    with col_g1:
+        st.markdown(
+            """
+            <div class="glass-card">
+                <div style="font-size: 0.75rem; font-weight: 700; color: #F59E0B; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
+                    SCENARIO SENSITIVITY MATRIX (2027 FORECAST)
+                </div>
+                <h3 style="margin-top: 0; font-size: 1.15rem; color: #FFFFFF;">Calibrated vs Conservative Frontiers</h3>
+                <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6;">
+                    The ConvLSTM spatio-temporal network outputs continuous built-up likelihoods [0.0, 1.0]. 
+                    Depending on municipal planning requirements, two distinct operational thresholds are deployed:
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;">
+                    <div style="background: rgba(0, 242, 254, 0.04); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 8px; padding: 14px;">
+                        <div style="font-size: 0.72rem; color: #00F2FE; font-weight: 700; text-transform: uppercase;">Primary / Calibrated (θ = 0.35)</div>
+                        <div style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; margin: 4px 0;">1,097.41 km²</div>
+                        <div style="font-size: 0.78rem; color: #94A3B8;"><b>+30.72 km²</b> anticipated new sprawl. Captures early peri-urban land clearing and emerging road layouts.</div>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.04); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 8px; padding: 14px;">
+                        <div style="font-size: 0.72rem; color: #F59E0B; font-weight: 700; text-transform: uppercase;">Conservative (θ = 0.50)</div>
+                        <div style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; margin: 4px 0;">1,005.09 km²</div>
+                        <div style="font-size: 0.78rem; color: #94A3B8;">Filters strictly for high-density, fully consolidated concrete structures with zero false alarms.</div>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with col_g2:
+        st.markdown(
+            """
+            <div class="glass-card">
+                <div style="font-size: 0.75rem; font-weight: 700; color: #10B981; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
+                    DEEP LEARNING MODEL GOVERNANCE
+                </div>
+                <h3 style="margin-top: 0; font-size: 1.15rem; color: #FFFFFF;">Holdout Benchmark Verification</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px;">
+                        <div style="font-size: 0.7rem; color: #94A3B8; text-transform: uppercase;">Holdout Accuracy</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; font-family: 'JetBrains Mono', monospace;">88.33%</div>
+                        <div style="font-size: 0.7rem; color: #10B981;">2025 Test Benchmark</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px;">
+                        <div style="font-size: 0.7rem; color: #94A3B8; text-transform: uppercase;">Model Precision</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: #00F2FE; font-family: 'JetBrains Mono', monospace;">95.58%</div>
+                        <div style="font-size: 0.7rem; color: #10B981;">< 4.5% False Sprawl</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px;">
+                        <div style="font-size: 0.7rem; color: #94A3B8; text-transform: uppercase;">Jaccard Index (IoU)</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; font-family: 'JetBrains Mono', monospace;">78.68%</div>
+                        <div style="font-size: 0.7rem; color: #10B981;">Spatial Overlap</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px;">
+                        <div style="font-size: 0.7rem; color: #94A3B8; text-transform: uppercase;">Test F1-Score</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; font-family: 'JetBrains Mono', monospace;">88.07%</div>
+                        <div style="font-size: 0.7rem; color: #10B981;">Harmonic Mean</div>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 # ============================================================
-# MAIN INTERFACE: MAP-FIRST HERO SECTION
+# EXECUTIVE FOOTER
 # ============================================================
-st.markdown('<div class="brand-badge">BENGALURU METROPOLITAN AREA · 2015 – 2027</div>', unsafe_allow_html=True)
-st.markdown('<h1 class="product-title" style="margin-bottom: 2px;">URBAN SCOPE</h1>', unsafe_allow_html=True)
-st.markdown(
-    '<p class="product-subtitle" style="margin-bottom: 8px;">'
-    'Continuous interactive time machine for Bengaluru\'s urban transformation. '
-    'Drag the timeline handle to journey between satellite Earth observations (2015–2025) and ConvLSTM deep learning forecasts (2027).'
-    '</p>',
-    unsafe_allow_html=True,
-)
-
 st.markdown(
     """
-    <div style="background: #FFFFFF; border: 1px solid #D5DBD3; border-left: 4px solid #1F3A2B; border-radius: 6px; padding: 10px 16px; margin-bottom: 14px; font-size: 0.88rem; color: #212529; line-height: 1.5;">
-        <b>💡 What is actually changing when you drag?</b><br/>
-        • <b style="color: #C0392B;">Red (🟥)</b> is the physical concrete footprint of Bengaluru (buildings, roads, layouts).<br/>
-        • <b>The Background</b> is natural farmland, trees, parks, and lakes.<br/>
-        • <b>When you drag forward (2015 → 2025):</b> You are watching the red city physically expand outward as farmland was converted to concrete (+310 km² added over the decade).<br/>
-        • <b>Beyond 2025 (<span style="color: #D97706;">🟧 Amber</span>):</b> Shows where the ConvLSTM AI predicts the city will expand next by 2027!
+    <div style="margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #64748B;">
+        <div>URBAN SCOPE · Spatio-Temporal Earth Observation Intelligence Platform | Bengaluru Metropolitan Area</div>
+        <div>PyTorch ConvLSTM · Sentinel & Landsat Multi-Spectral Analytics</div>
     </div>
     """,
     unsafe_allow_html=True,
 )
-
-# Render Full-Screen Interactive 60fps Leaflet Time Machine Map
-timeline_html = generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35)
-components.html(timeline_html, height=750, scrolling=False)
-
-# ============================================================
-# COMPACT SUMMARY METRICS TRAY
-# ============================================================
-c1, c2, c3, c4, c5 = st.columns(5)
-with c1:
-    st.metric("2015 Baseline Extent", "756.24 km²", "34.31% of District")
-with c2:
-    st.metric("2025 Observed Extent", "1,066.69 km²", "48.39% of District")
-with c3:
-    st.metric("10-Year Net Sprawl", "+310.45 km²", "+41.05% Decadal Growth")
-with c4:
-    st.metric("2027 Projected Extent", "1,097.41 km²", "+30.72 km² (θ = 0.35)")
-with c5:
-    st.metric("Model Benchmark (IoU)", "78.68%", "88.07% Test F1-Score")
-
-st.divider()
-
-# ============================================================
-# COMPACT EXPANDABLE ANALYTICAL PANELS
-# ============================================================
-tab_analytics, tab_corridors, tab_future = st.tabs([
-    "📈 Decadal Trajectory & Rate Analysis (2015–2025)",
-    "🧭 Directional Corridors & Radial Expansion Belts",
-    "🔮 2027 Future Prediction & Uncertainty Frontier",
-])
-
-with tab_analytics:
-    col_a1, col_a2 = st.columns([1.2, 1])
-    with col_a1:
-        st.subheader("Historical Urban Expansion Trajectory")
-        render_image_safe(
-            "outputs/phase5/figures/urban_growth_trajectory.png",
-            caption="Bengaluru Urban Growth Trajectory (2015–2025 Observed vs 2027 Forecast)",
-        )
-    with col_a2:
-        st.subheader("Biennial Growth Velocities & CAGR")
-        render_image_safe(
-            "outputs/phase5/figures/interval_growth_comparison.png",
-            caption="Biennial Growth Rates (km² and %) Across Consecutive Observation Epochs",
-        )
-        st.info(
-            "💡 **Key Growth Finding:** While growth moderated during 2019–2021 (2.57% CAGR) during the global pandemic, "
-            "it experienced an unprecedented post-pandemic resurgence between 2023 and 2025, recording **46.42 km²/year** of new built-up land conversion."
-        )
-
-with tab_corridors:
-    col_c1, col_c2 = st.columns(2)
-    with col_c1:
-        st.subheader("Directional Quadrants (NE, NW, SE, SW)")
-        render_image_safe(
-            "outputs/phase5/figures/directional_growth_comparison_quadrants.png",
-            caption="Urban Footprint Expansion Across Directional Quadrants",
-        )
-        st.caption(
-            "🏆 **South-East (SE) Corridor** (Sarjapur, Electronic City, Bellandur) absorbed **31.33% of all new sprawl** (107.60 km²), "
-            "followed by **North-West (NW)** at 26.57% (91.27 km²)."
-        )
-    with col_c2:
-        st.subheader("Concentric Radial Belts (0–10, 10–20, >20 km)")
-        render_image_safe(
-            "outputs/phase5/figures/newly_urbanized_spatial_map_2015_2025.png",
-            caption="Radial Distribution of Newly Urbanized Land",
-        )
-        st.caption(
-            "🎯 **Intermediate Periphery (10–20 km)** is the metropolitan engine, absorbing **54.70% of all new urbanization** (+175.26 km²), "
-            "while the **Outer Periphery (>20 km)** doubled in size (+98.13%)."
-        )
-
-with tab_future:
-    col_f1, col_f2 = st.columns(2)
-    with col_f1:
-        st.subheader("Continuous Prediction Probability Surface (2027)")
-        render_image_safe(
-            "outputs/phase5/figures/future_urban_probability_2027_map.png",
-            caption="Continuous ConvLSTM Prediction Scores [0.0 = Non-Urban, 1.0 = Built-up]",
-        )
-    with col_f2:
-        st.subheader("Decision Uncertainty Frontier (92.32 km²)")
-        render_image_safe(
-            "outputs/phase5/figures/threshold_sensitive_pixels_map.png",
-            caption="Spatial Map of the 92.32 km² Boundary Zone (0.35 ≤ P < 0.50)",
-        )
-        st.warning(
-            "⚠️ **The 92.32 km² Threshold-Sensitive Zone:** Between threshold 0.35 and 0.50, exactly 102,579 pixels change classification. "
-            "These pixels lie along the active peri-urban fringe where construction clearing has begun but concrete density is still emerging."
-        )
-
-# Footer
-st.divider()
-st.caption("URBAN SCOPE · Bengaluru Urban Growth Detection and Prediction System | Built with Streamlit, PyTorch, Rasterio & Leaflet")
