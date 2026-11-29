@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress Report I - Urban Growth Detection and Prediction</title>
+<style>
+@page{size:A4;margin:20mm}*{box-sizing:border-box}
+body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#111;background:#eee;margin:0}
+.page{width:210mm;min-height:297mm;margin:18px auto;padding:22mm;background:#fff;page-break-after:always}
+h1{text-align:center;font-size:18pt}h2{font-size:15pt;margin:22px 0 12px}h3{font-size:12.5pt;margin:16px 0 6px}
+p{text-align:justify;margin:8px 0}li{margin:6px 0;text-align:justify}
+table{border-collapse:collapse;width:100%;font-size:11pt;margin:12px 0}th,td{border:1px solid #333;padding:8px;vertical-align:top}th{text-align:center}
+.center{text-align:center}.cover p,.cover h1{text-align:center}.cover{display:flex;flex-direction:column;align-items:center}.cover .cover-top{margin-top:35mm!important}.cover .cover-gap{height:18mm}.toc td{height:48px}.toc .sub{padding-left:42px}
+.diagram{width:100%;height:auto;border:1px solid #555;margin:14px 0}.note{font-size:10.5pt}
+@media print{body{background:#fff;font-size:11pt;line-height:1.28}.page{margin:0;width:auto;min-height:0;padding:0}.cover-page{min-height:0!important}.cover .cover-top{margin-top:10mm!important}.cover .cover-gap{height:8mm!important}.diagram{margin:4px 0}h2{margin:16px 0 8px}p{margin:5px 0}table{margin:8px 0}}
+</style></head><body>
+<section class="page center cover">
+<p class="cover-top" style="font-size:22pt;font-weight:bold">REVA UNIVERSITY</p>
+<p>Bengaluru, Karnataka</p>
+<div class="cover-gap"></div>
+<p style="font-size:16pt;font-weight:bold">MINOR PROJECT</p>
+<p style="font-size:15pt;font-weight:bold">PROGRESS REPORT – I</p>
+<div class="cover-gap"></div>
+<h1>URBAN GROWTH DETECTION AND PREDICTION</h1>
+<div class="cover-gap"></div>
+<p>Submitted in partial fulfilment of the requirements for the<br>Master of Computer Applications</p>
+<div class="cover-gap"></div>
+<p><b>Submitted by</b></p><p class="center">Student Name: __________________________</p><p class="center">SRN: _________________________________</p><br>
+<p class="center"><b>Under the Guidance of</b></p><p class="center">Guide Name: ___________________________</p><br><br>
+<p class="center">Department of Computer Applications</p><p class="center">REVA University, Bengaluru</p><p class="center">November 2026</p>
+</section>
+
+<section class="page">
+<h1>TABLE OF CONTENTS</h1><br><br>
+<table class="toc"><tr><th style="width:17%">Sl No</th><th>Content</th><th style="width:22%">Page No.</th></tr>
+<tr><td class="center">1</td><td>Abstract</td><td></td></tr>
+<tr><td class="center">2</td><td>Introduction<br><br><span class="sub">2.1&nbsp; Problem Statement</span><br><br><span class="sub">2.2&nbsp; Motivation</span></td><td></td></tr>
+<tr><td class="center">3</td><td>System Requirements</td><td></td></tr>
+<tr><td class="center">4</td><td>Architecture Diagram</td><td></td></tr>
+<tr><td class="center">5</td><td>Literature Review</td><td></td></tr>
+<tr><td class="center">6</td><td>Data Collection / Dataset Description</td><td></td></tr>
+<tr><td class="center">7</td><td>Gantt Chart / Project Timeline</td><td></td></tr>
+<tr><td class="center">8</td><td>Conclusion</td><td></td></tr></table>
+</section>
+
+<section class="page">
+<h2>1. Abstract</h2>
+<p>Urban growth refers to the expansion of buildings, roads and other developed areas over time. Bengaluru has experienced rapid development, making it important to understand how its urban areas are changing.</p>
+<p>This project aims to detect urban growth in Bengaluru using satellite images collected for different years. The images will be processed to identify built-up areas and compare changes over time. A deep learning model called ConvLSTM is proposed to study these changes and predict possible future urban growth. The results will be presented using maps for easy understanding.</p>
+
+<h2>2. Introduction</h2>
+<p>Urbanisation changes the way land is used in a city. As residential, commercial and transport facilities expand, open land and vegetation may be converted into built-up areas. Satellite images help observe these changes over a large area and across different years.</p>
+<p>This project focuses on Bengaluru. Satellite images will be used to identify built-up regions, compare their changes over time and explore the prediction of future urban growth using deep learning.</p>
+
+<h3>2.1 Problem Statement</h3>
+<p>Understanding urban expansion requires the comparison of land-cover information from different years. Manual comparison of satellite images can be time-consuming and may not clearly show where changes have occurred. A system is therefore proposed to identify built-up areas, analyse their changes and estimate possible future urban growth in Bengaluru.</p>
+
+<h3>2.2 Motivation</h3>
+<p>The rapid development of Bengaluru motivates the need to understand the direction and pattern of urban expansion. Information about past and possible future growth can support better urban planning and help people understand changes in the city.</p>
+</section>
+
+<section class="page">
+<h2>3. System Requirements</h2>
+<h3>Hardware Requirements</h3>
+<ul><li>Computer or laptop with a modern multi-core processor.</li><li>Minimum 8 GB RAM (16 GB recommended).</li><li>Sufficient storage for satellite images and project files.</li><li>Internet connection for accessing satellite data and maps.</li></ul>
+<h3>Software Requirements</h3>
+<ul><li>Operating System: Windows 10 or later.</li><li>Programming Language: Python.</li><li>Satellite Data Platform: Google Earth Engine.</li><li>Deep Learning Framework: PyTorch.</li><li>Image Processing: Rasterio, NumPy and related Python libraries.</li><li>Development Environment: Visual Studio Code or Jupyter Notebook.</li><li>Visualization: Streamlit and a map library.</li></ul>
+
+<h2>4. Architecture Diagram</h2>
+<p>The proposed system is organised into separate layers. Satellite data is received by the data preparation layer. Prepared image data is used by the urban analysis and prediction layer. The results are stored and displayed through the visualization layer.</p>
+<svg class="diagram" viewBox="0 0 720 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Urban growth detection and prediction system architecture">
+<defs>
+  <marker id="arch-arrow" markerWidth="9" markerHeight="9" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#607D99"/></marker>
+  <style>
+    .band-title{font:bold 14px Arial,sans-serif;fill:#263B50}
+    .node-text{font:11.5px Arial,sans-serif;fill:#263B50}
+    .node{fill:#fff;stroke:#A7B6C5;stroke-width:1.1;rx:5}
+    .connector{stroke:#607D99;stroke-width:1.8;fill:none;marker-end:url(#arch-arrow)}
+  </style>
+</defs>
+<rect x="18" y="4" width="684" height="58" rx="8" fill="#EDF3F9" stroke="#496783" stroke-width="1.5"/>
+<text class="band-title" x="34" y="23">1. DATA SOURCES</text>
+<rect class="node" x="36" y="31" width="310" height="23"/><text class="node-text" x="191" y="47" text-anchor="middle">Landsat 8/9 satellite imagery (2015?2025)</text>
+<rect class="node" x="374" y="31" width="310" height="23"/><text class="node-text" x="529" y="47" text-anchor="middle">Bengaluru study-area boundary</text>
+<path class="connector" d="M360 63 V75"/>
+<rect x="18" y="78" width="684" height="58" rx="8" fill="#EEF5F7" stroke="#4F7888" stroke-width="1.5"/>
+<text class="band-title" x="34" y="97">2. DATA PREPARATION</text>
+<rect class="node" x="36" y="105" width="198" height="23"/><text class="node-text" x="135" y="121" text-anchor="middle">Image collection</text>
+<rect class="node" x="261" y="105" width="198" height="23"/><text class="node-text" x="360" y="121" text-anchor="middle">Masking and pre-processing</text>
+<rect class="node" x="486" y="105" width="198" height="23"/><text class="node-text" x="585" y="121" text-anchor="middle">Spatial alignment</text>
+<path class="connector" d="M360 137 V149"/>
+<rect x="18" y="152" width="684" height="58" rx="8" fill="#F1F2FA" stroke="#666A91" stroke-width="1.5"/>
+<text class="band-title" x="34" y="171">3. PROCESSING &amp; MODEL</text>
+<rect class="node" x="36" y="179" width="198" height="23"/><text class="node-text" x="135" y="195" text-anchor="middle">Urban change analysis</text>
+<rect class="node" x="261" y="179" width="198" height="23"/><text class="node-text" x="360" y="195" text-anchor="middle">ConvLSTM model</text>
+<rect class="node" x="486" y="179" width="198" height="23"/><text class="node-text" x="585" y="195" text-anchor="middle">Future growth prediction</text>
+<path class="connector" d="M360 211 V223"/>
+<rect x="18" y="226" width="684" height="58" rx="8" fill="#F7F3EA" stroke="#9B8050" stroke-width="1.5"/>
+<text class="band-title" x="34" y="245">4. RESULTS</text>
+<rect class="node" x="36" y="253" width="310" height="23"/><text class="node-text" x="191" y="269" text-anchor="middle">Historical urban maps</text>
+<rect class="node" x="374" y="253" width="310" height="23"/><text class="node-text" x="529" y="269" text-anchor="middle">Predicted 2027 growth map</text>
+<path class="connector" d="M360 285 V297"/>
+<rect x="18" y="300" width="684" height="58" rx="8" fill="#EDF5EE" stroke="#52785A" stroke-width="1.5"/>
+<text class="band-title" x="34" y="319">5. PRESENTATION</text>
+<rect class="node" x="36" y="327" width="648" height="23"/><text class="node-text" x="360" y="343" text-anchor="middle">Streamlit dashboard ? Interactive map and timeline</text>
+</svg>
+<p class="note center">Figure 1: Proposed system architecture</p>
+</section>
+
+<section class="page">
+<h2>5. Literature Review</h2>
+<table><tr><th>Author / Year</th><th>Work</th><th>Relevance</th></tr>
+<tr><td>Shi et al. (2015)</td><td>Introduced Convolutional LSTM for spatiotemporal sequence forecasting.</td><td>Provides the basis for using ConvLSTM to learn spatial and temporal patterns.</td></tr>
+<tr><td>Gong et al. (2020)</td><td>Developed long-term maps of artificial impervious areas using Landsat imagery.</td><td>Shows the usefulness of satellite images for identifying built-up areas.</td></tr>
+<tr><td>Ramachandra et al.</td><td>Studied land-use and land-cover changes in Bengaluru.</td><td>Provides background on urban expansion in the selected study area.</td></tr></table>
+<p>From the reviewed work, satellite imagery can be used to monitor urban expansion, while deep learning methods can help study changes across time. These ideas form the basis of the proposed project.</p>
+
+<h2>6. Data Collection / Dataset Description</h2>
+<p>The project proposes to use Landsat 8 and Landsat 9 satellite images obtained through Google Earth Engine. The study area is Bengaluru. Images from selected years between 2015 and 2025 will be considered to study changes in built-up areas.</p>
+<table><tr><th>Data</th><th>Description / Purpose</th></tr>
+<tr><td>Landsat 8 and Landsat 9</td><td>Multi-spectral satellite images used to observe land-cover conditions.</td></tr>
+<tr><td>Bengaluru boundary</td><td>Defines the geographical area for the study.</td></tr>
+<tr><td>Built-up area information</td><td>Used to identify developed land and compare it across years.</td></tr></table>
+<p>The visible, near-infrared and shortwave-infrared bands will be considered. These bands provide information that helps distinguish built-up land from vegetation and water.</p>
+</section>
+
+<section class="page">
+<h2>7. Gantt Chart / Project Timeline</h2>
+<table style="font-size:9.5pt;margin:6px 0"><tr><th style="width:19%">Date</th><th style="width:18%">Review</th><th>Activity / Submission</th><th style="width:16%">Status</th></tr>
+<tr><td>21.09.2026</td><td>Semester Start</td><td>Semester begins</td><td>Completed</td></tr>
+<tr><td>28.09.2026</td><td>Review 1</td><td>Meeting with Guide</td><td>Completed</td></tr>
+<tr><td>12.10.2026</td><td>Review 2</td><td>Project Title and Abstract</td><td>Completed</td></tr>
+<tr><td>22.10.2026</td><td>Review 3</td><td>Literature Survey / SRS / System Analysis</td><td>Completed</td></tr>
+<tr><td>02.11.2026</td><td>Review 4</td><td>Presentation on Modules</td><td>Completed</td></tr>
+<tr><td>12.11.2026</td><td>Review 5</td><td>Presentation on Dataset Description</td><td>Completed</td></tr>
+<tr><td>17–20.11.2026*</td><td>IA-1</td><td>Progress Report I and Presentation</td><td>In Progress</td></tr>
+<tr><td>30.11.2026</td><td>Review 6</td><td>Coding and Project Design / Model Building</td><td>Upcoming</td></tr>
+<tr><td>10.12.2026</td><td>Review 7</td><td>Database Connectivity / Results</td><td>Upcoming</td></tr>
+<tr><td>21.12.2026</td><td>Review 8</td><td>Testing / Validation</td><td>Upcoming</td></tr>
+<tr><td>07.01.2027</td><td>Review 9</td><td>Final Report Preparation and Verification</td><td>Upcoming</td></tr>
+<tr><td>18–21.01.2027*</td><td>IA-2</td><td>Progress Report II and Presentation</td><td>Upcoming</td></tr>
+<tr><td>21.01.2027</td><td>Submission</td><td>Final Project / Internship Report</td><td>Upcoming</td></tr>
+<tr><td>22.01–05.02.2027*</td><td>Final Demo</td><td>Project Demonstration and PPT</td><td>Upcoming</td></tr>
+</table>
+
+
+<h2>8. Conclusion</h2>
+<p>This project proposes to detect and study urban growth in Bengaluru using satellite images. The project will identify built-up areas, compare changes across selected years and explore future growth prediction using a ConvLSTM model. The proposed architecture and timeline provide a plan for carrying out the remaining project work.</p>
+</section>
+</body></html>
