@@ -259,7 +259,7 @@ with tab_dynamics:
         fig_dyn.update_yaxes(
             title_text="Biennial Added Sprawl (km²)",
             title_font=dict(color="#FF3B69"),
-            gridcolor="transparent",
+            showgrid=False,
             secondary_y=True,
             range=[0, 120],
         )
