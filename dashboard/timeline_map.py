@@ -9,37 +9,75 @@ Generates a 60fps Leaflet-powered time machine interface with:
 """
 
 import base64
+import io
 import json
 from pathlib import Path
+import numpy as np
+from PIL import Image
 import streamlit as st
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
+def _mask_to_b64_png(mask: np.ndarray, rgb: tuple[int, int, int]) -> str:
+    """Encode a boolean 2D mask into a crisp RGBA PNG base64 string."""
+    h, w = mask.shape
+    rgba = np.zeros((h, w, 4), dtype=np.uint8)
+    rgba[mask, 0] = rgb[0]
+    rgba[mask, 1] = rgb[1]
+    rgba[mask, 2] = rgb[2]
+    rgba[mask, 3] = 230
+    buf = io.BytesIO()
+    Image.fromarray(rgba, mode="RGBA").save(buf, format="PNG", optimize=True)
+    return base64.b64encode(buf.getvalue()).decode("utf-8")
+
+
 @st.cache_data
-def get_encoded_overlays(v=4):
-    """Load and base64-encode all web overlay PNGs."""
+def get_encoded_overlays(v=5):
+    """
+    Build disjoint, non-overlapping urban growth overlay PNGs:
+    - core_2015: 2015 baseline urban core (steady Coral-Red #E11D48)
+    - delta_2017..delta_2025: Only newly urbanized pixels per epoch (Electric Cyan #00F2FE)
+    - delta_2027_035 / delta_2027_050: Only newly predicted 2027 expansion beyond 2025 (Solar Amber #F59E0B)
+    Disjoint layers eliminate double-blending and keep existing city colors constant.
+    """
     overlay_dir = ROOT_DIR / "outputs/phase5/web_overlays"
-    overlays = {}
-    keys = [
-        "urban_2015",
-        "urban_2017",
-        "urban_2019",
-        "urban_2021",
-        "urban_2023",
-        "urban_2025",
-        "forecast_2027_035",
-        "forecast_2027_050",
-        "newly_urbanized_2015_2025",
-        "sensitive_interval",
-    ]
-    for k in keys:
-        p = overlay_dir / f"{k}.png"
-        if p.exists():
-            with open(p, "rb") as fp:
-                overlays[k] = base64.b64encode(fp.read()).decode("utf-8")
+
+    def load_mask(name: str) -> np.ndarray | None:
+        p = overlay_dir / f"{name}.png"
+        if not p.exists():
+            return None
+        arr = np.array(Image.open(p).convert("RGBA"))
+        return arr[:, :, 3] > 0
+
+    m2015 = load_mask("urban_2015")
+    if m2015 is None:
+        return {}
+
+    CORAL_CORE = (225, 29, 72)   # #E11D48 - 2015 Baseline Urban Core
+    CYAN_NEW = (0, 242, 254)     # #00F2FE - Observed New Growth (2015-2025)
+    AMBER_AI = (245, 158, 11)    # #F59E0B - AI Predicted New Expansion (2027)
+
+    overlays = {"core_2015": _mask_to_b64_png(m2015, CORAL_CORE)}
+    cumulative = m2015.copy()
+
+    for yr in (2017, 2019, 2021, 2023, 2025):
+        m_yr = load_mask(f"urban_{yr}")
+        if m_yr is not None:
+            delta = m_yr & (~cumulative)
+            overlays[f"delta_{yr}"] = _mask_to_b64_png(delta, CYAN_NEW)
+            cumulative |= m_yr
         else:
-            overlays[k] = ""
+            overlays[f"delta_{yr}"] = ""
+
+    for tag in ("035", "050"):
+        m_fc = load_mask(f"forecast_2027_{tag}")
+        if m_fc is not None:
+            delta_fc = m_fc & (~cumulative)
+            overlays[f"delta_2027_{tag}"] = _mask_to_b64_png(delta_fc, AMBER_AI)
+        else:
+            overlays[f"delta_2027_{tag}"] = ""
+
     return overlays
 
 
@@ -669,12 +707,16 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
 
                 <div class="legend-box">
                     <div class="legend-row">
-                        <span class="legend-dot" style="background: #FF3B69; box-shadow: 0 0 8px rgba(255, 59, 105, 0.4);"></span>
-                        <span><b>Observed Built-up</b> (2015–2025)</span>
+                        <span class="legend-dot" style="background: #E11D48; box-shadow: 0 0 8px rgba(225, 29, 72, 0.4);"></span>
+                        <span><b>2015 Urban Core</b> (Baseline Concrete)</span>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-dot" style="background: #00F2FE; box-shadow: 0 0 8px rgba(0, 242, 254, 0.4);"></span>
+                        <span><b>New Growth</b> (2015–2025 Observed)</span>
                     </div>
                     <div class="legend-row">
                         <span class="legend-dot" style="background: #F59E0B; box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);"></span>
-                        <span><b>Predicted Sprawl</b> (2027 ConvLSTM)</span>
+                        <span><b>AI Predicted Growth</b> (2027 New Sprawl)</span>
                     </div>
                 </div>
             </div>
@@ -845,9 +887,9 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
             if (baseLayers[type]) baseLayers[type].addTo(map);
         }}
 
-        // Add Image Overlays (Urban raster layers)
+        // Add Image Overlays (Disjoint Urban Core + Incremental Growth Delta layers)
         const overlayLayers = {{}};
-        const layerKeys = ['urban_2015', 'urban_2017', 'urban_2019', 'urban_2021', 'urban_2023', 'urban_2025', 'forecast_2027_035', 'forecast_2027_050'];
+        const layerKeys = ['core_2015', 'delta_2017', 'delta_2019', 'delta_2021', 'delta_2023', 'delta_2025', 'delta_2027_035', 'delta_2027_050'];
         
         layerKeys.forEach(k => {{
             if (OVERLAYS_B64[k]) {{
@@ -1003,6 +1045,11 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
             // 1. Reset all overlay opacities
             Object.values(overlayLayers).forEach(l => l.setOpacity(0));
 
+            // 2015 Baseline Urban Core is always steady (never flickers or changes color)
+            if (overlayLayers['core_2015']) {{
+                overlayLayers['core_2015'].setOpacity(masterOpacity);
+            }}
+
             const years = [2015, 2017, 2019, 2021, 2023, 2025, 2027];
             let prevYear = 2015;
             let nextYear = 2017;
@@ -1019,23 +1066,32 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
 
             const fraction = (yr - prevYear) / (nextYear - prevYear);
 
-            // Active forecast key
-            const forecastKey = activeThreshold === 0.35 ? 'forecast_2027_035' : 'forecast_2027_050';
+            // Active 2027 forecast delta key
+            const forecastDeltaKey = activeThreshold === 0.35 ? 'delta_2027_035' : 'delta_2027_050';
 
-            function getKey(y) {{
-                if (y === 2027) return forecastKey;
-                return 'urban_' + y;
-            }}
+            // Show all completed historical growth deltas up to prevYear at full opacity
+            const histDeltas = [
+                {{ yr: 2017, key: 'delta_2017' }},
+                {{ yr: 2019, key: 'delta_2019' }},
+                {{ yr: 2021, key: 'delta_2021' }},
+                {{ yr: 2023, key: 'delta_2023' }},
+                {{ yr: 2025, key: 'delta_2025' }}
+            ];
 
-            const kPrev = getKey(prevYear);
-            const kNext = getKey(nextYear);
+            histDeltas.forEach(item => {{
+                const layer = overlayLayers[item.key];
+                if (!layer) return;
+                if (yr >= item.yr) {{
+                    layer.setOpacity(masterOpacity);
+                }} else if (nextYear === item.yr && fraction > 0) {{
+                    layer.setOpacity(masterOpacity * fraction);
+                }}
+            }});
 
-            // Smooth cumulative rendering
-            if (overlayLayers[kPrev]) {{
-                overlayLayers[kPrev].setOpacity(masterOpacity);
-            }}
-            if (overlayLayers[kNext] && fraction > 0) {{
-                overlayLayers[kNext].setOpacity(masterOpacity * fraction);
+            // Fade in ONLY newly predicted 2027 expansion pixels in Solar Amber when yr > 2025
+            if (yr > 2025.0 && overlayLayers[forecastDeltaKey]) {{
+                const fcFrac = Math.min(1.0, (yr - 2025.0) / 2.0);
+                overlayLayers[forecastDeltaKey].setOpacity(masterOpacity * fcFrac);
             }}
 
             // 2. Interpolate Statistics
