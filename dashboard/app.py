@@ -106,6 +106,38 @@ with st.sidebar:
 render_platform_header(subtitle="Decadal Spatio-Temporal Earth Observation & ConvLSTM Deep Learning Sprawl Forecasting")
 
 # ============================================================
+# 3-STEP PROJECT OVERVIEW STRIP (5-Second Viewer Clarity)
+# ============================================================
+st.markdown(
+    """
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;">
+        <div style="background: #0F1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 1.3rem;">🛰️</div>
+            <div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: #00F2FE; text-transform: uppercase; letter-spacing: 0.06em;">1. Earth Observation (2015–2025)</div>
+                <div style="font-size: 0.8rem; color: #CBD5E1;">10 years of 30m Landsat & Dynamic World built-up footprints.</div>
+            </div>
+        </div>
+        <div style="background: #0F1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 1.3rem;">🧠</div>
+            <div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: #10B981; text-transform: uppercase; letter-spacing: 0.06em;">2. ConvLSTM AI Engine (88.3% Acc)</div>
+                <div style="font-size: 0.8rem; color: #CBD5E1;">Deep neural network learns how corridors expand over space & time.</div>
+            </div>
+        </div>
+        <div style="background: #0F1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 1.3rem;">🔮</div>
+            <div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: #F59E0B; text-transform: uppercase; letter-spacing: 0.06em;">3. 2027 Sprawl Forecast (+30.7 km²)</div>
+                <div style="font-size: 0.8rem; color: #CBD5E1;">Predicts next high-risk greenfield & peri-urban expansion zones.</div>
+            </div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ============================================================
 # HERO SECTION: INTERACTIVE 60FPS GEOSPATIAL CANVAS
 # ============================================================
 timeline_html = generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35)
