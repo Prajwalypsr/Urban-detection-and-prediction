@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Urban Scope · Bengaluru</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173c36;background:#eff3ef;font:14px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d6dfdb;padding:8px 12px;border-radius:8px;cursor:pointer}button:hover,select:hover{background:#eef5ef}button.on,#play{background:#164f43;color:white;border-color:#164f43}button:disabled{opacity:.4}header,nav,.row,.tools,footer,.legend{display:flex;align-items:center;gap:8px}header{background:white;height:68px;padding:0 26px;border-bottom:1px solid #dce3df;justify-content:space-between}strong{font-size:20px;letter-spacing:-.7px}header svg{margin-right:10px;vertical-align:middle}nav button{border:0;font-weight:600}small,.sub{color:#536e66;font-size:12px}.tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#53756b}main{display:grid;grid-template-columns:1fr 330px;height:calc(100dvh - 68px);min-height:585px}section{display:grid;grid-template-rows:1fr auto;min-width:0}#stage{position:relative;overflow:hidden;background-color:#e7eee9;background-image:radial-gradient(#bccdc5 0.65px,transparent .85px);background-size:16px 16px}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}.tools,.legend,.zoom,#scale,#north,#swipe,#sides{position:absolute}.tools{left:15px;top:15px;flex-wrap:wrap;right:52px}.tools>* , .zoom,.legend,#north{box-shadow:0 2px 8px #203d3212}.zoom{right:14px;bottom:18px;display:grid;gap:2px}.zoom button,#north{width:36px;font-size:18px;padding:5px}#north{right:14px;top:15px;background:white;text-align:center;font-size:12px;border-radius:8px;font-weight:bold}.legend{left:15px;bottom:16px;padding:10px 14px;background:#fffffffa;border-radius:9px;flex-wrap:wrap;max-width:calc(100% - 86px);font-size:12px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}#scale{bottom:70px;left:17px;text-align:center;border:solid #365750;border-width:0 1px 2px;font-size:11px;background:#ffffffac}aside{background:white;overflow:auto;padding:24px;border-left:1px solid #dce3df}h1,h2,p{margin:0 0 12px}h1{font-size:25px;letter-spacing:-1px;line-height:1.2}h2{font-size:16px;margin:20px 0 8px}.big{font-size:37px;letter-spacing:-1.8px;font-weight:600;line-height:1.25}.big span{font-size:18px;letter-spacing:0}.row{justify-content:space-between;margin:10px 0}.meter{height:7px;border-radius:6px;background:#e8eeea;overflow:hidden}.meter i{display:block;height:100%;background:#247966}.note{padding:13px;background:#edf5ef;border-radius:10px;margin:16px 0;font-size:13px}.purple{background:#f3effb;color:#594084}hr{border:0;border-top:1px solid #e3e9e6;margin:19px 0}footer{padding:16px 20px;background:white;border-top:1px solid #dce3df}#years{display:flex;flex:1;justify-content:space-around}#years button{border:0;font-weight:600;padding:9px}#years button:last-child{color:#7547bb;background:#f1ebfa}#years button.on:last-child{background:#7547bb;color:white}#swipe{left:15%;width:70%;bottom:68px;accent-color:#154f43}#sides{top:70px;left:15px;right:15px;pointer-events:none}#sides b{background:white;padding:5px 9px;border-radius:6px}#sides b+b{float:right}[hidden]{display:none!important}#status{position:absolute;top:42%;width:100%;text-align:center;pointer-events:none}#analytics{height:calc(100dvh - 68px);overflow:auto;padding:28px 5%}.cards{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.card{background:white;padding:20px;border-radius:14px}.card h2{margin-top:0}.bar{display:grid;grid-template-columns:45px 1fr 75px;align-items:center;margin:14px 0;gap:8px}.bar i{height:20px;background:#267864;border-radius:4px}.bar b{text-align:right}
+@media(max-width:850px){main{display:block;height:auto}section{height:69dvh;min-height:480px}header{height:auto;padding:9px;flex-wrap:wrap;justify-content:center}header small{display:none}nav button{padding:7px 9px}footer{padding:8px;gap:3px}#years button,#play{padding:7px 3px;font-size:12px}.tools{top:8px;left:8px;gap:4px}.tools>*{font-size:12px;padding:7px}.cards{display:block}.card{margin:10px 0}#sides{top:95px}#scale,#swipe{bottom:92px}aside{padding:18px}#analytics{height:auto}}
+</style>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#154f43"/><path d="M6 14l10 6 10-6M6 19l10 6 10-6" stroke="#bbdfb8" fill="none" stroke-width="2"/><path d="M5 11l11-6 11 6-11 6z" fill="#ffad60"/></svg>Urban Scope</strong><nav id="nav"></nav><small>Bengaluru Urban District · Karnataka</small></header>
+<main id="main"><section><div id="stage"><canvas id="map" tabindex="0" aria-label="Bengaluru land classification. Drag to pan, click to inspect. Use arrow keys to pan."></canvas>
+<div class="tools"><select id="place" aria-label="Zoom to landmark"><option value="">Find a place</option></select><select id="layer" aria-label="Map layer"></select><span id="pair" hidden><select id="from" aria-label="Left year"></select> <select id="to" aria-label="Right year"></select></span><button id="area" title="Drag a rectangle to measure an area">▧ Measure</button></div>
+<div id="north">N<br>▲</div><div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Fit district" aria-label="Fit district">⌖</button><button id="full" title="Fullscreen" aria-label="Fullscreen">⛶</button></div>
+<div id="sides" hidden></div><input type="range" id="swipe" hidden min="4" max="96" aria-label="Compare divider"><div id="scale"></div><div class="legend" id="legend"></div><div id="status">Loading district maps…</div></div>
+<footer><button id="play" aria-label="Play or pause timeline">▶</button><div id="years"></div></footer></section><aside id="info" aria-live="polite"></aside></main><div id="analytics" hidden></div>
+<script>
+const D=/*DATA*/, $=id=>document.getElementById(id),Y=[2015,2017,2019,2021,2023,2025,2027], C=['#276457','#ed792f','#8654c5','#b94756','#b9cebc'], tabs=['Explore','Compare','Predict','Analytics']
+let mode=0,y=5,a=0,t=6,z=1,X,Yc,W,H,pixels,zoom,cx,cy,point,box,drag,timer,photos=[],layers=[],stats,measure=false
+const map=$('map'),ctx=map.getContext('2d'),idx=i=>i===6?t:i,fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),sign=n=>(n>0?'+':'')+fmt(n),row=(k,v)=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>',option=(v,l)=>'<option value="'+v+'">'+l+'</option>',label=i=>Y[i]+(i===6?' forecast':'')
+function image(src){return new Promise((ok,bad)=>{let im=new Image;im.onload=()=>ok(im);im.onerror=bad;im.src=src})}
+function surface(){let s=document.createElement('canvas');s.width=W;s.height=H;return s}
+function totals(l,r,b){
+ let count=0,left=0,right=0,gain=0,loss=0
+ let [x0,y0,x1,y1]=b||[0,0,W,H]
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+ let k=(j*W+i)*4;if(!pixels[k+1])continue
+ let u=pixels[k]>>l&1,v=pixels[k]>>r&1
+ count++;left+=u;right+=v;gain+=v&&!u;loss+=u&&!v}
+ return {count,left:left*.0009,right:right*.0009,gain:gain*.0009,loss:loss*.0009}
+}
+function raster(l,r,type){
+ let s=surface(),c=s.getContext('2d'),im=c.createImageData(W,H),d=im.data,colors=C.map(v=>parseInt(v.slice(1),16))
+ for(let k=0;k<pixels.length;k+=4){
+ if(!pixels[k+1])continue
+ let m=pixels[k],u=m>>l&1,v=m>>r&1
+ let n=type==='sensitivity'?((m>>6&1)!==(m>>7&1)?2:4):type==='changes'?(v&&!u?(r>5?2:1):u&&!v?3:4):v?(u?0:r>5?2:1):4
+ if(type==='satellite') {let src=photos[r];d[k]=src[k];d[k+1]=src[k+1];d[k+2]=src[k+2]}
+ else {let color=colors[n];d[k]=color>>16;d[k+1]=color>>8&255;d[k+2]=color&255}
+ d[k+3]=255}
+ c.putImageData(im,0,0);return s
+}
+
+function draw(){
+ if(!layers.length)return
+ let w=map.clientWidth,h=map.clientHeight,dpr=Math.min(devicePixelRatio,2)
+ map.width=w*dpr;map.height=h*dpr;ctx.scale(dpr,dpr)
+ zoom=Math.min(w/W,h/H)*.94*z;X=w/2-cx*zoom;Yc=h/2-cy*zoom
+ ctx.imageSmoothingEnabled=zoom<1;ctx.imageSmoothingQuality='high'
+ let split=w*$('swipe').value/100
+ layers.forEach((s,i)=>{ctx.save();if(i){ctx.beginPath();ctx.rect(0,0,split,h);ctx.clip()}ctx.drawImage(s,X,Yc,W*zoom,H*zoom);ctx.restore()})
+ if(mode===1){ctx.fillStyle='white';ctx.fillRect(split-1,0,3,h)}
+ ctx.font='600 12px Segoe UI, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#16352f';ctx.fillStyle='white'
+ for(let [name,[i,j]] of Object.entries(D.places)){
+ if(z<1.7&& !['Majestic','Yelahanka','Electronic City','Whitefield',$('place').value].includes(name))continue
+ let x=X+i*zoom,b=Yc+j*zoom
+ ctx.strokeText('• '+name,x,b);ctx.fillText('• '+name,x,b)}
+ if(point){ctx.beginPath();ctx.arc(X+(point[0]+.5)*zoom,Yc+(point[1]+.5)*zoom,6,0,Math.PI*2);ctx.stroke();ctx.fill()}
+ if(box){let [i,j,p,q]=box;ctx.strokeStyle='#162e31';ctx.strokeRect(X+i*zoom,Yc+j*zoom,(p-i)*zoom,(q-j)*zoom);ctx.lineWidth=1;ctx.strokeStyle='white';ctx.strokeRect(X+i*zoom,Yc+j*zoom,(p-i)*zoom,(q-j)*zoom)}
+ let km=[10,5,2,1,.5,.2,.1].find(n=>n*zoom/.03<100)||.1
+ $('scale').style.width=km*zoom/.03+'px';$('scale').textContent=km<1?km*1000+' m':km+' km'
+}
+function panel(){
+ let l=mode===1?a:y===6?5:0,r=idx(y),s=box?totals(l,r,box):stats,net=s.right-s.left
+ let html='<div class="tag">'+(box?'Selected area':'Bengaluru Urban District')+'</div><h1>'+(mode===1?Y[l]+' → '+Y[y]:label(y)+' built-up area')+'</h1>'
+ if(y===6)html+='<div class="note purple"><b>2027 model forecast</b><br>Choose the minimum score for a built-up classification.<div class="row">'+[6,7].map((i)=>'<button class="'+(t===i?'on':'')+'" onclick="t='+i+';update()">'+(i===6?'0.35':'0.50')+'</button>').join('')+'</div>Changing the cutoff can reverse the direction of net growth.</div>'
+ if(box||point)html+='<button onclick="point=box=null;draw();panel()">Clear selection ×</button>'
+ if(point){
+ let k=4*(point[1]*W+point[0])
+ html+='<div class="note"><b>Selected 30 m cell</b><br>'+(!pixels[k+1]?'Outside coverage or no data':Y.map((v,i)=>label(i)+' · '+(pixels[k]>>idx(i)&1?'Built-up':'Non-built-up')).join('<br>')+'<br>2027 model score ≈ '+pixels[k+2]+'%')+'</div>'}
+ if(!s.count)html+='<p>No valid cells in this area.</p>'
+ else{
+ let pct=s.right/(.0009*s.count)*100
+ html+='<div class="big">'+fmt(s.right)+' <span>km²</span></div>'+row('Built-up share',fmt(pct)+'%')+'<div class="meter"><i style="width:'+pct+'%"></i></div>'+row('Area with data',fmt(s.count*.0009)+' km²')
+ if(l!==r)html+='<hr><div class="tag">'+Y[l]+' to '+Y[y]+(r>=6?' · projected':'')+'</div>'+row('Net change',sign(net)+' km²')+row('Relative change',s.left?sign(net/s.left*100)+'%':'No baseline')+row('Became built-up',fmt(s.gain)+' km²')+row('Became non-built-up',fmt(s.loss)+' km²')+'<div class="note">'+(y===6?'A predicted loss can reflect a classification error. It does not confirm demolition.': 'Net change equals gains minus losses. Satellite classifications can change between years.')+'</div>'
+ else html+='<div class="note">2015 is the first observation. Pick a later year to see growth.</div>'
+ if(box)html+=row('Valid 30 m cells',s.count.toLocaleString())
+ }
+ $('info').innerHTML=html+'<hr><small>Click a cell to inspect its history. Drag to pan or use Measure to select a rectangle. Place names are approximate reference points.<br><br>Landsat 8/9 · Dynamic World · ConvLSTM<br>30 m grid · Blank areas have no coverage.</small>'
+}
+function update(){
+ let l=mode===1?a:y===6?5:0,r=idx(y),type=$('layer').value
+ $('pair').hidden=$('swipe').hidden=$('sides').hidden=mode!==1
+ $('sides').innerHTML='<b>'+Y[a]+'</b><b>'+label(y)+'</b>'
+ $('from').value=a;$('to').value=y
+ for(let o of $('from').options)o.disabled=+o.value>=y
+ for(let o of $('to').options)o.disabled=+o.value<=a
+ $('years').innerHTML=Y.map((v,i)=>'<button '+(mode===1&&i<=a?'disabled ':'')+'class="'+(i===y?'on':'')+'" onclick="stopPlay();choose('+i+')">'+v+(i===6?'*':'')+'</button>').join('')
+ $('play').disabled=mode===1
+ let choices=[['built','Built-up map']]
+ if(mode!==1&&y>0)choices.push(['changes','Changes only'])
+ if(y<6&&photos[y]&&(mode!==1||photos[a]))choices.push(['satellite','Landsat imagery'])
+ if(y===6&&mode!==1)choices.push(['sensitivity','Threshold disagreement'])
+ $('layer').innerHTML=choices.map(c=>option(...c)).join('')
+ if(choices.some(c=>c[0]===type))$('layer').value=type
+ type=$('layer').value
+ let swipe=mode===1
+ layers=[raster(swipe?r:l,r,type)]
+ if(swipe)layers.push(raster(a,a,type))
+ let keys=type==='satellite'?[]:type==='sensitivity'?[[2,'Cutoffs disagree'],[4,'Agree']]:type==='changes'?[[y===6?2:1,'Gain'],[3,'Loss'],[4,'Unchanged']]:swipe||!y?[[0,'Built-up'],[4,'Non-built-up']]:[[0,'Built-up in both'],[y===6?2:1,'New since '+Y[l]],[4,'Non-built-up']]
+ $('legend').innerHTML=keys.map(([n,s])=>'<span><i class="dot" style="background:'+C[n]+'"></i>'+s+'</span>').join('')+(type==='satellite'?'Landsat · '+(swipe?Y[a]+' / ':'')+Y[y]:'')+'<small>* 2027 forecast</small>'
+ stats=totals(l,r);panel();draw()
+}
+function stopPlay(){clearInterval(timer);timer=null;$('play').textContent='▶'}
+function choose(i){y=i;if(mode!==1)mode=y===6?2:0;highlight();update()}
+function highlight(){[...$('nav').children].forEach((b,i)=>b.classList.toggle('on',mode===i))}
+function go(i){
+ stopPlay();mode=i;highlight();$('main').hidden=i===3;$('analytics').hidden=i!==3
+ if(i===3)return
+ y=i===2?6:5;a=0;$('layer').value='built';point=box=null;setMeasure(false);update();$('info').scrollTop=0
+}
+function setMeasure(b){measure=b;$('area').classList.toggle('on',b);$('area').textContent=b?'Drag on map…':'▧ Measure'}
+function fit(){cx=W/2;cy=H/2;z=1;$('place').value='';draw()}
+function zoomBy(f){z=Math.max(1,Math.min(32,z*f));if(z===1)fit();else draw()}
+function coords(e){let b=map.getBoundingClientRect();return [(e.clientX-b.left-X)/zoom,(e.clientY-b.top-Yc)/zoom]}
+function move(dx,dy){cx=Math.max(0,Math.min(W,cx+dx/zoom));cy=Math.max(0,Math.min(H,cy+dy/zoom));draw()}
+function events(){
+ $('nav').innerHTML=tabs.map((v,i)=>'<button onclick="go('+i+')">'+v+'</button>').join('')
+ $('place').innerHTML+=Object.keys(D.places).sort().map(v=>option(v,v)).join('')
+ $('place').onchange=e=>{let p=D.places[e.target.value];if(!p)return fit();[cx,cy]=p;z=4;draw()}
+ $('layer').onchange=update
+ $('from').innerHTML=$('to').innerHTML=Y.map((v,i)=>option(i,label(i))).join('')
+ $('from').onchange=e=>{a=+e.target.value;update()};$('to').onchange=e=>choose(+e.target.value)
+ $('swipe').oninput=draw;$('area').onclick=()=>setMeasure(!measure)
+ $('play').onclick=()=>{if(timer)return stopPlay();if(y===6)choose(0);$('play').textContent='Ⅱ';timer=setInterval(()=>{choose(y+1);if(y===6)stopPlay()},1600)}
+ $('plus').onclick=()=>zoomBy(1.55);$('minus').onclick=()=>zoomBy(1/1.55);$('home').onclick=fit
+ $('full').hidden=!document.fullscreenEnabled
+ $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+ map.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.2:1/1.2)}
+ map.onkeydown=e=>{let v={ArrowLeft:[-50,0],ArrowRight:[50,0],ArrowDown:[0,50],ArrowUp:[0,-50]}[e.key];if(v){e.preventDefault();move(...v)}}
+ map.onpointerdown=e=>{stopPlay();map.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...coords(e),cx,cy]}
+ map.onpointermove=e=>{if(!drag)return
+ let [x,b,i,j,u,v]=drag
+ if(!measure){cx=u;cy=v;move(x-e.clientX,b-e.clientY);return}
+ let [p,q]=coords(e);point=null;box=[Math.min(i,p),Math.min(j,q),Math.max(i,p),Math.max(j,q)].map((n,k)=>Math.max(0,Math.min(k%2?H:W,Math.ceil(n-.5))));draw()}
+ map.onpointerup=e=>{if(!drag)return
+ if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
+ box=null;point=coords(e).map(Math.floor)
+ if(point[0]<0||point[1]<0||point[0]>=W||point[1]>=H)point=[-1,0]}
+ drag=null;setMeasure(false);panel();draw();$('info').scrollTop=0}
+ map.onpointercancel=()=>{drag=null;setMeasure(false);panel()}
+ new ResizeObserver(draw).observe(map)
+}
+
+function analytics(){
+ let arr=Y.slice(0,6).map((v,i)=>totals(0,i).right)
+ let f=totals(5,6),g=totals(5,7)
+ $('analytics').innerHTML='<div class="tag">Bengaluru Urban District</div><h1>How much has Bengaluru grown?</h1><div class="cards"><div class="card"><h2>Observed built-up area · km²</h2>'+arr.map((v,i)=>'<div class="bar">'+Y[i]+'<i style="width:'+100*v/Math.max(...arr)+'%"></i><b>'+fmt(v)+'</b></div>').join('')+'<div class="note">Built-up land increased by <b>'+fmt(arr[5]-arr[0])+' km²</b> between 2015 and 2025.</div></div><div class="card"><h2>Net change by district quadrant · km²</h2>'+D.sectors.sort((a,b)=>b[1]-a[1]).map(([k,v])=>row(k,sign(v))+'<div class="meter"><i style="width:'+v/D.sectors[0][1]*100+'%"></i></div>').join('')+'<p>2015 to 2025 · Bars relative to the largest increase.</p></div><div class="card"><h2>2027 forecast scenarios</h2>'+[f,g].map((s,i)=>row(i?'0.50 cutoff':'0.35 cutoff',fmt(s.right)+' km² ('+sign(s.right-s.left)+')')).join('')+'<p>Net change from 2025 is shown in parentheses. The cutoffs give opposite trends.</p><button onclick="go(2)">Explore forecast →</button></div><div class="card"><h2>ConvLSTM · 2025 test</h2>'+row('Accuracy','88.33%')+row('Precision','95.58%')+row('Recall','81.65%')+row('F1 score','88.07%')+'<small>2021 and 2023 imagery used to predict 2025. Performance for 2027 is unknown.</small></div></div>'
+}
+async function init(){
+ let im=await image(D.grid);W=im.width;H=im.height
+ function read(im){let c=surface().getContext('2d');c.drawImage(im,0,0);return c.getImageData(0,0,W,H).data}
+ pixels=read(im);fit();events();go(0);analytics();$('status').hidden=true
+ for(let [i,src] of D.photos.entries())if(src)try{photos[i]=read(await image(src))}catch{}
+ if(!$('layer').querySelector('[value=satellite]')&&photos[y])update()
+ document.body.dataset.ready='yes'
+}
+init().catch(e=>{$('status').hidden=false;$('status').textContent='Unable to load maps. '+e.message})
+</script></html>

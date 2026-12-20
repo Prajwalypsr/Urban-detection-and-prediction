@@ -59,10 +59,10 @@ def _mask_to_glow_b64_png(
 
 
 @st.cache_data
-def get_encoded_overlays(v=6):
+def get_encoded_overlays(v=8):
     """
-    Build both 'pixel' (disjoint 30m masks) and 'glow' (smooth hotspot density)
-    overlay PNGs in memory for instant client-side toggling.
+    Build 'pixel' (disjoint 30m masks), 'glow' (smooth hotspot density),
+    and 'landsat' (true-color year-by-year satellite imagery) PNGs in memory.
     """
     overlay_dir = ROOT_DIR / "outputs/phase5/web_overlays"
 
@@ -73,9 +73,15 @@ def get_encoded_overlays(v=6):
         arr = np.array(Image.open(p).convert("RGBA"))
         return arr[:, :, 3] > 0
 
+    def load_b64_png(name: str) -> str:
+        p = overlay_dir / f"{name}.png"
+        if not p.exists():
+            return ""
+        return base64.b64encode(p.read_bytes()).decode("utf-8")
+
     m2015 = load_mask("urban_2015")
     if m2015 is None:
-        return {"pixel": {}, "glow": {}}
+        return {"pixel": {}, "glow": {}, "landsat": {}}
 
     CORAL_CORE = (225, 29, 72)   # #E11D48 - 2015 Urban Core
     CYAN_NEW = (0, 242, 254)     # #00F2FE - Observed New Growth (2015-2025)
@@ -85,6 +91,7 @@ def get_encoded_overlays(v=6):
     glow_ov = {
         "core_2015": _mask_to_glow_b64_png(m2015, CORAL_CORE, radius=2, cutoff=0.05, gain=1.6, max_alpha=195)
     }
+    landsat_ov = {str(yr): load_b64_png(f"sat_{yr}") for yr in (2015, 2017, 2019, 2021, 2023, 2025)}
 
     cumulative = m2015.copy()
     for yr in (2017, 2019, 2021, 2023, 2025):
@@ -108,7 +115,7 @@ def get_encoded_overlays(v=6):
             pixel_ov[f"delta_2027_{tag}"] = ""
             glow_ov[f"delta_2027_{tag}"] = ""
 
-    return {"pixel": pixel_ov, "glow": glow_ov}
+    return {"pixel": pixel_ov, "glow": glow_ov, "landsat": landsat_ov}
 
 
 @st.cache_data
@@ -190,6 +197,11 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
             width: 100%;
             height: 100%;
             background: #080B11;
+        }}
+        .leaflet-afterSatPane-pane img,
+        .leaflet-beforeSatPane-pane img {{
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
         }}
         #map-container:fullscreen, #map-container:-webkit-full-screen {{
             width: 100vw !important;
@@ -923,7 +935,8 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
                 <div class="ctrl-row">
                     <span>Base Map:</span>
                     <select id="sel-basemap" class="ctrl-select" onchange="changeBaseMap(this.value)">
-                        <option value="dark" selected>Esri Dark Gray</option>
+                        <option value="landsat" selected>🛰️ Original Landsat (Year-by-Year)</option>
+                        <option value="dark">Esri Dark Gray</option>
                         <option value="satellite">Esri Satellite</option>
                         <option value="gray">Minimal Light Gray</option>
                         <option value="osm">OpenStreetMap</option>
@@ -944,8 +957,8 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
                 </div>
 
                 <div class="ctrl-row">
-                    <span>Opacity:</span>
-                    <input type="range" id="layer-opacity" min="0.3" max="1.0" step="0.05" value="0.85" style="width: 95px; height: 4px;" oninput="updateMasterOpacity(parseFloat(this.value))">
+                    <span>Overlay Opacity:</span>
+                    <input type="range" id="layer-opacity" min="0.0" max="1.0" step="0.05" value="0.55" style="width: 95px; height: 4px;" oninput="updateMasterOpacity(parseFloat(this.value))">
                 </div>
 
                 <div class="hud-title-text" style="margin-top: 6px; margin-bottom: 4px;">Corridor Zoom</div>
@@ -1056,7 +1069,8 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
 
         let currentYear = {initial_year};
         let activeThreshold = {initial_threshold};
-        let masterOpacity = 0.85;
+        let masterOpacity = 0.55;
+        let currentBaseMap = 'landsat';
         let currentStyle = 'glow';
         let viewMode = 'timeline';
         let swipeTargetYear = '2025';
@@ -1081,7 +1095,9 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
         L.control.zoom({{ position: 'topleft' }}).addTo(map);
 
         // Custom Panes for clean Z-ordering & Swipe Clipping
+        map.createPane('beforeSatPane').style.zIndex = 405;
         map.createPane('beforePane').style.zIndex = 410;
+        map.createPane('afterSatPane').style.zIndex = 415;
         map.createPane('afterPane').style.zIndex = 420;
         map.createPane('maskPane').style.zIndex = 450;
         map.createPane('landmarkPane').style.zIndex = 480;
@@ -1095,9 +1111,39 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
         }};
         baseLayers.dark.addTo(map);
 
+        // Year-by-Year Original Landsat True-Color Imagery (2015-2025)
+        const landsatAfterLayers = {{}};
+        const landsatBeforeLayers = {{}};
+        const landsatYears = [2015, 2017, 2019, 2021, 2023, 2025];
+        if (OVERLAYS_ALL['landsat']) {{
+            landsatYears.forEach(yr => {{
+                const b64 = OVERLAYS_ALL['landsat'][String(yr)];
+                if (b64) {{
+                    landsatAfterLayers[yr] = L.imageOverlay('data:image/png;base64,' + b64, BOUNDS, {{
+                        opacity: 0, interactive: false, pane: 'afterSatPane'
+                    }}).addTo(map);
+                }}
+            }});
+            if (OVERLAYS_ALL['landsat']['2015']) {{
+                landsatBeforeLayers[2015] = L.imageOverlay('data:image/png;base64,' + OVERLAYS_ALL['landsat']['2015'], BOUNDS, {{
+                    opacity: 0, interactive: false, pane: 'beforeSatPane'
+                }}).addTo(map);
+            }}
+        }}
+
         function changeBaseMap(type) {{
+            currentBaseMap = type;
             Object.values(baseLayers).forEach(l => map.removeLayer(l));
-            if (baseLayers[type]) baseLayers[type].addTo(map);
+            if (type === 'landsat') {{
+                baseLayers.dark.addTo(map);
+            }} else if (baseLayers[type]) {{
+                baseLayers[type].addTo(map);
+            }}
+            if (viewMode === 'swipe') {{
+                applySwipeVisuals();
+            }} else {{
+                updateMapForYear(currentYear);
+            }}
         }}
 
         // Instantiate Both Glow & Pixel Layers in afterPane (plus a dedicated 2015 layer in beforePane for Swipe!)
@@ -1198,9 +1244,11 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
                 document.getElementById('btn-play').innerText = "▶";
                 applySwipeVisuals();
             }} else {{
-                // Remove clip-path on afterPane
+                // Remove clip-path on afterPane & afterSatPane
+                map.getPane('afterSatPane').style.clipPath = 'none';
                 map.getPane('afterPane').style.clipPath = 'none';
                 Object.values(swipeBeforeLayers).forEach(l => l.setOpacity(0));
+                Object.values(landsatBeforeLayers).forEach(l => l.setOpacity(0));
                 updateMapForYear(currentYear);
             }}
         }}
@@ -1222,11 +1270,16 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
 
         function applySwipeVisuals() {{
             if (viewMode !== 'swipe') return;
-            // Show 2015 core on beforePane
+            // Show 2015 core (and 2015 Landsat if active) on before panes
             Object.values(swipeBeforeLayers).forEach(l => l.setOpacity(0));
             if (swipeBeforeLayers[currentStyle]) swipeBeforeLayers[currentStyle].setOpacity(masterOpacity);
 
-            // Show target year on afterPane
+            Object.values(landsatBeforeLayers).forEach(l => l.setOpacity(0));
+            if (currentBaseMap === 'landsat' && landsatBeforeLayers[2015]) {{
+                landsatBeforeLayers[2015].setOpacity(1.0);
+            }}
+
+            // Show target year on after panes
             const targetYr = swipeTargetYear === '2027' ? 2027.0 : 2025.0;
             updateMapForYear(targetYr);
             updateSwipeClip();
@@ -1241,9 +1294,10 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
             const nw = map.containerPointToLayerPoint([0, 0]);
             const se = map.containerPointToLayerPoint(size);
             const clipX = map.containerPointToLayerPoint([dividerX, 0]).x;
+            const clipPoly = `polygon(${{clipX}}px ${{nw.y}}px, ${{se.x}}px ${{nw.y}}px, ${{se.x}}px ${{se.y}}px, ${{clipX}}px ${{se.y}}px)`;
 
-            map.getPane('afterPane').style.clipPath =
-                `polygon(${{clipX}}px ${{nw.y}}px, ${{se.x}}px ${{nw.y}}px, ${{se.x}}px ${{se.y}}px, ${{clipX}}px ${{se.y}}px)`;
+            map.getPane('afterSatPane').style.clipPath = clipPoly;
+            map.getPane('afterPane').style.clipPath = clipPoly;
         }}
 
         map.on('move zoom viewreset resize', updateSwipeClip);
@@ -1353,6 +1407,26 @@ def generate_timeline_map_html(initial_year=2025.0, initial_threshold=0.35):
             ['glow', 'pixel'].forEach(s => {{
                 Object.values(overlayLayers[s]).forEach(l => l.setOpacity(0));
             }});
+
+            // Update year-by-year Original Landsat imagery if selected
+            Object.values(landsatAfterLayers).forEach(l => l.setOpacity(0));
+            if (currentBaseMap === 'landsat') {{
+                if (yr >= 2025.0) {{
+                    if (landsatAfterLayers[2025]) landsatAfterLayers[2025].setOpacity(1.0);
+                }} else {{
+                    let satPrev = 2015, satNext = 2017;
+                    for (let i = 0; i < landsatYears.length - 1; i++) {{
+                        if (yr >= landsatYears[i] && yr <= landsatYears[i + 1]) {{
+                            satPrev = landsatYears[i];
+                            satNext = landsatYears[i + 1];
+                            break;
+                        }}
+                    }}
+                    const satFrac = (yr - satPrev) / (satNext - satPrev);
+                    if (landsatAfterLayers[satPrev]) landsatAfterLayers[satPrev].setOpacity(1.0);
+                    if (satFrac > 0 && landsatAfterLayers[satNext]) landsatAfterLayers[satNext].setOpacity(satFrac);
+                }}
+            }}
 
             const activeSet = overlayLayers[currentStyle];
             if (activeSet['core_2015']) activeSet['core_2015'].setOpacity(masterOpacity);

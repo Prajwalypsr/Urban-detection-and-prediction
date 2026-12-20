@@ -1,3 +1,11 @@
+> **Updated 2027 prediction view**
+>
+> Predict opens a two-year ranking of potential new built-up areas from the 2025 baseline. Orange marks the highest-ranked tenth of non-built cells. This is a fixed inspection area, not an estimate of citywide expansion. The 10 m satellite imagery provides context for 30 m analysis.
+>
+> See the [validation results and reproduction steps](outputs/growth_risk/VALIDATION.md). The ConvLSTM statistics, forecast totals and cutoffs below refer to the legacy model. Its overall classification accuracy does not measure how well it predicts new development.
+>
+> Launch with `streamlit run dashboard/app.py` from the project root, or open `dashboard/UrbanScope.html` with the adjacent `viewer` folder intact.
+
 # URBAN SCOPE: Bengaluru Urban Growth Detection & Prediction
 
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)

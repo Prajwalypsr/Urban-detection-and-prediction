@@ -64,6 +64,10 @@ outputs/phase5/figures/overlay_2027_035.png
 data/processed/landsat/*.tif
 data/processed/normalized/*.tif
 data/labels/*.tif
+data/growth_landsat/*.tif
+data/growth_annual/*.tif
+outputs/growth_risk/*.tif
+dashboard/satellite_cache/
 outputs/phase2/convlstm_patches/
 outputs/phase4/*.tif
 outputs/phase4_threshold035/*.tif
