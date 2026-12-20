@@ -1,0 +1,62 @@
+test_ap (__main__.Checks.test_ap) ... ok
+test_calendar (__main__.Checks.test_calendar) ... ok
+test_context (__main__.Checks.test_context) ... ok
+test_gate (__main__.Checks.test_gate) ... ok
+test_masked_loss (__main__.Checks.test_masked_loss) ... ok
+test_spatial (__main__.Checks.test_spatial) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.926s
+
+OK
+PASS viewer/index.html XGBoost 1263876
+PASS UrbanScope.html XGBoost 1263876
+Verified four years and wrote PRITHVI.md
+Urban Scope
+Satellite
+Growth
+Compare
+Predict
+Check predictions
+Analytics
+2015
+Oct, Dec · Sentinel-2 · 10 m
+Press Play to watch Bengaluru change.
+Find a place
+Electronic City
+Jayanagar
+KR Puram
+Kengeri
+Majestic
+Peenya
+Sarjapur Road
+Whitefield
+Yelahanka
+Full district
+Compare with 2015
+N
+▲
++
+−
+⌖
+⛶
+5 km
+Modified Copernicus Sentinel data · 2015
+Seasonal colours can change.
+▶ Play
+↺
+2015
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+PASS 1366px
+PASS 390px
+PASS all checks

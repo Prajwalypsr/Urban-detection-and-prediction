@@ -35,7 +35,12 @@ main.photomode{grid-template-columns:1fr}
 @media(max-width:850px){.photomode .tools{gap:3px}.photomode #story{min-height:64px}.photomode #years{row-gap:2px}#period{font-size:11px}#hint{line-height:1.2}.photomode #sides{top:88px}}
 #alphaBox{background:white;border-radius:8px;padding:7px 10px;font-size:12px}#alpha{width:84px;vertical-align:middle;accent-color:#6744ac}.photomode #alphaBox,.photomode #predictPhoto{display:none}
 @media(max-width:850px){#alphaBox{padding:4px 8px}#alpha{width:72px}}
-</style>
+nav{flex-wrap:wrap;justify-content:center}#auditTools{display:flex;gap:4px;background:transparent;box-shadow:none}
+    #auditTools select{max-width:155px}
+    #info p{line-height:1.4}#info .note{font-size:13px}
+    @media(max-width:1070px){header small{display:none}nav button{padding:7px}}
+    @media(max-width:650px){header{height:auto;display:grid;gap:5px;justify-items:center}nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%}nav button{font-size:12px;padding:5px}#auditTools select{font-size:11px;padding:6px;max-width:122px}.tools{max-width:calc(100% - 58px)}.legend{font-size:11px}.photomode section{height:calc(100dvh - 138px)}}
+    </style>
 <header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#154f43"/><path d="M6 14l10 6 10-6M6 19l10 6 10-6" stroke="#bbdfb8" fill="none" stroke-width="2"/><path d="M5 11l11-6 11 6-11 6z" fill="#ffad60"/></svg>Urban Scope</strong><nav id="nav"></nav><small>Bengaluru Urban District · Karnataka</small></header>
 <main id="main"><section><div id="story"><div id="photoYear"></div><small id="period"></small><div id="hint"></div></div><div id="stage"><canvas id="map" tabindex="0" aria-label="Bengaluru land classification. Drag to pan, click to inspect. Use arrow keys to pan."></canvas>
 <div class="tools"><select id="place" aria-label="Zoom to landmark"><option value="">Find a place</option></select><button id="fitAll" onclick="fit()">Full district</button><button id="photoCompare">Compare with 2015</button><button id="growth">Show growth since 2015</button><select id="layer" aria-label="Map layer"></select><button hidden id="predictPhoto" onclick="togglePrediction()">Satellite view</button><label hidden id="alphaBox">Forecast opacity <input type="range" min="0" max="100" value="85" id="alpha" oninput="draw()"></label><span id="pair" hidden><select id="from" aria-label="Left year"></select> <select id="to" aria-label="Right year"></select></span><button id="area" title="Drag a rectangle to measure an area">▧ Measure</button></div>
@@ -85,7 +90,7 @@ function draw(){
  let w=map.clientWidth,h=map.clientHeight,dpr=Math.min(devicePixelRatio,2)
  map.width=w*dpr;map.height=h*dpr;ctx.scale(dpr,dpr)
  zoom=Math.min(w/W,h/H)*.94*z;X=w/2-cx*zoom;Yc=h/2-cy*zoom
- const aerial=mode===2&&['imagery','riskPhoto'].includes($('layer').value)&&forecastPhoto
+ const aerial=isReview()?baseYearImage:null
  if(aerial){
   ctx.imageSmoothingEnabled=zoom*dpr<3;ctx.imageSmoothingQuality='high'
   ctx.drawImage(aerial,X,Yc,W*zoom,H*zoom)
@@ -331,6 +336,177 @@ function analytics(){
  let f=totals(5,6),g=totals(5,7)
  $('analytics').innerHTML='<div class="tag">Bengaluru Urban District</div><h1>How much has Bengaluru grown?</h1><div class="cards"><div class="card"><h2>Observed built-up area · km²</h2>'+arr.map((v,i)=>'<div class="bar">'+Y[i]+'<i style="width:'+100*v/Math.max(...arr)+'%"></i><b>'+fmt(v)+'</b></div>').join('')+'<div class="note">Built-up land increased by <b>'+fmt(arr[5]-arr[0])+' km²</b> between 2015 and 2025.</div></div><div class="card"><h2>Net change by district quadrant · km²</h2>'+D.sectors.sort((a,b)=>b[1]-a[1]).map(([k,v])=>row(k,sign(v))+'<div class="meter"><i style="width:'+v/D.sectors[0][1]*100+'%"></i></div>').join('')+'<p>2015 to 2025 · Bars relative to the largest increase.</p></div><div class="card"><h2>Legacy ConvLSTM · experimental scenarios</h2>'+[f,g].map((s,i)=>row(i?'0.50 cutoff':'0.35 cutoff',fmt(s.right)+' km² ('+sign(s.right-s.left)+')')).join('')+'<p>Net change from 2025 is shown in parentheses. The cutoffs give opposite trends.</p><button onclick="go(2)">Open growth likelihood →</button></div><div class="card"><h2>ConvLSTM · 2025 test</h2>'+row('Accuracy','88.33%')+row('Precision','95.58%')+row('Recall','81.65%')+row('F1 score','88.07%')+'<small>2021 and 2023 imagery used to predict 2025. Performance for 2027 is unknown.</small></div></div>'
 }
+
+// The forecast and the replay use the same pixel rank and the same legend.
+const proof=/*EVIDENCE*/
+const cost=p=>Math.round(p*1000)/10+'%',areaFmt=v=>fmt(v)+' km²'
+let neural=false
+function selectRank(value){
+ neural=value==='network'
+ reference=value==='base'
+ auditView()
+}
+let checkYear=2025,budget=10,reference=false,backdrop=false,stampAudit=0,decoded=null,sourceYear=null,baseYearImage=null
+const isReview=()=>mode===2||mode===5
+function evidencePanel(){
+ const future=mode===2,year=future?2027:checkYear
+ const test=proof.tests[future?2025:year],method=reference?0:proof.winner
+ const v=(!future&&neural?proof.comparison.years[year][proof.comparison.name]:test.models[method]).budget[budget],base=test.models[0].budget[budget]
+ const nf=n=>n.toLocaleString('en-US')
+ let h='<div class="tag">'+(future?'Outlook from 2025':(year-2)+' → '+(year===2026?'Nov 2026':year)+' · replay')+'</div>'
+ if(future&&!proof.passed){$('info').innerHTML=h+'<h1>Forecast withheld</h1><p>The selected model did not beat the latest-score baseline on both later checks.</p><button onclick="go(5)">See past results</button>';return}
+ h+=future?'<h1>Where might Bengaluru grow?</h1>':'<h1>What did we get right?</h1>'
+ h+='<p>'+(future?'Orange marks the top '+budget+'% of non-built land ranked by potential to become built-up.':''+(neural?'Spatial GRU':reference?'The baseline':'XGBoost')+' used data through '+(year-2)+'. Compare its flags with '+(year===2026?'January–November 2026':'the '+year)+' satellite classifications.')+'</p>'
+ if(point&&decoded&&point[0]>=0&&point[1]>=0&&point[0]<W&&point[1]<H){
+ let [x,y]=point,ix=(y*W+x)*4,k=decoded[ix+(reference?2:0)],flag=k>=({1:6,5:5,10:4,20:3})[budget],hit=decoded[ix+1]
+ h+='<div class="note"><b>Selected 30 m cell</b><br>'+(!k?'Outside coverage':k===1?'Already built-up at the start':future?(flag?'Flagged for review':'Outside the selected group'):flag?(hit?'Correctly flagged':'False alarm'):(hit?'Missed growth':'Correctly left unflagged'))+'</div>'
+ }
+ if(box&&decoded){
+ let n=0,f=0,g=0,t=0
+ for(let j=box[1];j<box[3];j++)for(let i=box[0];i<box[2];i++){
+ let k=(j*W+i)*4,r=decoded[k+(reference?2:0)]
+ if(r<2)continue
+ n++;let marked=r>=({1:6,5:5,10:4,20:3})[budget]
+ if(marked)f++
+ if(decoded[k+1]){g++;if(marked)t++}
+ }
+ h+='<div class="note"><b>Selected area</b>'+(!n?'<p>No eligible cells</p>':row('Flagged land',areaFmt(f*.0009))+row('Share of eligible land',cost(f/n))+(future?'':row('Correct / missed',nf(t)+' / '+nf(g-t))+row('False alarms',nf(f-t))))+'</div>'
+ }
+ if(box||point)h+='<button onclick="box=point=null;draw();evidencePanel()">Clear selection</button><hr>'
+ if(future){
+ h+='<div class="big">'+fmt(Math.max(1,Math.floor(proof.eligible*budget/100))*.0009)+' <span>km²</span></div><small>Flagged for review across the district</small>'
+ h+='<div class="note">'+(proof.area===null?'The area forecast failed a historical check. The map shows relative likelihood only.':'Estimated newly built-up area across the district <b>'+areaFmt(proof.area)+'</b>. This excludes losses and stays the same when you change the highlighted share.')+'</div>'
+ h+='<h2>In the 2025 check</h2>'+row('Flags that were correct',cost(v.precision))+row('New growth found',cost(v.recall))+'<button class="on" onclick="checkYear=2025;go(5)">Check predictions →</button>'
+ }else{
+ h+='<small>District-wide · '+nf(test.total)+' eligible cells</small><div class="big">'+cost(v.precision)+'</div><p>of flagged cells became built-up.</p>'+row('New growth found',cost(v.recall))+row('Correct flags',nf(v.hits))+row('Missed growth',nf(v.missed))+row('False alarms',nf(v.false))
+ h+='<div class="note">At the same '+budget+'% coverage, the simple baseline got <b>'+cost(base.precision)+'</b> of its flags right. It ranks cells by their latest built score.</div>'
+ }
+ h+='<details><summary>How to read this</summary>Each cell covers 30 × 30 m. The model ranks places that could cross the Dynamic World built threshold of 0.5 over two years. Classification changes can reflect noise or seasonal effects. Individual construction is unverified. See the legend for the satellite year.</details>'
+ $('info').innerHTML=photoControl()+h
+}
+function switchBudget(b){budget=+b;refreshAudit()}
+function refreshAudit(){
+ if(!isReview()||!decoded)return
+ const future=mode===2,threshold=({1:6,5:5,10:4,20:3})[budget]
+ let surf=surface(),g=surf.getContext('2d'),im=g.createImageData(W,H),d=im.data
+ const colors=[0,0x70847f,0xdce7df,0xee740c,0x087d5e,0xb6385d,0x674ec6]
+ for(let k=0;k<d.length;k+=4){
+  const code=decoded[k+(reference?2:0)]
+  if(!code)continue
+  const hit=decoded[k+1],mark=code>=threshold
+  const kind=code===1?1:future?(mark?3:2):mark?(hit?4:5):hit?6:2
+  if(backdrop&&baseYearImage&&kind<3)continue
+  const rgb=colors[kind];d[k]=rgb>>16;d[k+1]=(rgb>>8)&255;d[k+2]=rgb&255;d[k+3]=255
+ }
+ g.putImageData(im,0,0);layers=[surf]
+ const keys=future?[[3,'Flagged']]:[[4,'Correct flag'],[5,'False alarm'],[6,'Missed growth']]
+ if(!backdrop||!baseYearImage)keys.push([1,'Already built-up'],[2,future?'Other land':'Correctly unflagged'])
+ $('legend').innerHTML=keys.map(([n,s])=>'<span><i class="dot" style="background:#'+colors[n].toString(16).padStart(6,'0')+'"></i>'+s+'</span>').join('')+(backdrop&&baseYearImage?'<small>Sentinel-2 · '+(future?2025:checkYear-(outcomePhoto?0:2))+'</small>':'')
+ evidencePanel();draw()
+}
+async function auditView(){
+ const future=mode===2,year=future?2027:checkYear,ticket=++stampAudit
+ $('pair').hidden=$('swipe').hidden=$('sides').hidden=$('layer').hidden=true
+ $('predictPhoto').hidden=false;$('predictPhoto').textContent=backdrop?'Map view':'Satellite view'
+ $('alphaBox').hidden=!backdrop;$('auditTools').hidden=false
+ $('method').hidden=future;$('method').value=reference?'base':neural?'network':'model';$('coverage').value=budget
+ $('play').disabled=true;$('play').hidden=true
+ $('years').innerHTML=future?'<b>2025 baseline → 2027 outlook</b>':[2021,2022,2023,2024,2025,2026].map(yr=>'<button class="'+(yr===year?'on':'')+'" onclick="checkYear='+yr+';box=point=null;auditView()">'+yr+(yr===2026?'*':'')+'</button>').join('')
+ $('status').hidden=false;$('status').textContent='Loading '+year+'…';$('legend').innerHTML=''
+ decoded=null;layers=[];baseYearImage=null;ctx.clearRect(0,0,map.width,map.height);$('info').innerHTML=''
+ if(future&&!proof.passed){$('status').textContent='Insufficient historical evidence';evidencePanel();return}
+ try{
+ const [im,photoBg]=await Promise.all([image((!future&&neural?proof.comparison.maps:proof.maps)[year]),backdrop?photo(frames.findIndex(f=>f.year===(future||!outcomePhoto?year-2:year))).catch(()=>null):null])
+ if(ticket!==stampAudit||!isReview())return
+ if(im.width!==W||im.height!==H)throw Error('Grid mismatch')
+ const c=surface().getContext('2d');c.drawImage(im,0,0)
+ decoded=c.getImageData(0,0,W,H).data;baseYearImage=photoBg
+ $('status').hidden=true
+ if(backdrop&&!photoBg){backdrop=false;$('alphaBox').hidden=true;$('predictPhoto').textContent='Satellite unavailable'}
+ refreshAudit()
+ }catch(e){if(ticket===stampAudit){$('status').textContent='Map unavailable. Check the audit files.'}}
+}
+
+let siteTicket=0
+async function renderSite(reset=false){
+ const ticket=++siteTicket,yr=+$('siteYear').value,items=proof.study.pilots[yr],sel=$('sitePick')
+ if(reset)sel.innerHTML=items.map((r,i)=>'<option value="'+i+'">Site '+(i+1)+'</option>').join('')
+ const r=items[+sel.value],canvas=$('siteMap'),c=canvas.getContext('2d')
+ const start=yr-2,under=yr===2025&&$('afterSite').checked?yr:start
+ $('afterLabel').hidden=yr!==2025
+ $('siteText').textContent='Loading imagery…';c.clearRect(0,0,120,120)
+ try{
+ const [bg,layer]=await Promise.all([photo(frames.findIndex(f=>f.year===under)),image(r.png)])
+ if(ticket!==siteTicket||canvas!==$('siteMap'))return
+ c.drawImage(bg,r.x*3,r.y*3,120,120,0,0,120,120)
+ if($('overlaySite').checked)c.drawImage(layer,0,0)
+ $('siteText').textContent='Satellite '+under+' · '+r.flags+' flagged of '+r.eligible+' eligible cells. '+(yr===2025?r.hits+' correct, '+(r.flags-r.hits)+' false, '+r.missed+' missed.':'Orange shows potential growth.')
+ $('siteWhere').textContent='Centre in UTM 43N · '+(752280+r.x*30+600)+' E, '+(1464300-r.y*30-600)+' N'
+ $('siteLegend').hidden=yr!==2025||!$('overlaySite').checked
+ }catch(e){if(ticket===siteTicket)$('siteText').textContent='Image unavailable'}
+}
+const pilotUI='<details id="pilotUI" ontoggle="if(this.open)renderSite(true)"><summary>Open 10 m maps</summary><p>Each site covers 1.2 × 1.2 km. LightGBM flags the top tenth across the sample. The 2027 experiment uses all 15 sites.</p><select id="siteYear" aria-label="Pilot year" onchange="renderSite(true)"><option value="2025">2025 replay</option><option value="2027">2027 pilot</option></select> <select id="sitePick" aria-label="Pilot location" onchange="renderSite()"></select><p><label><input type="checkbox" checked id="overlaySite" onchange="renderSite()"> Overlay</label> <label id="afterLabel"><input type="checkbox" id="afterSite" onchange="renderSite()"> Outcome image</label></p><canvas id="siteMap" width="120" height="120" style="display:block;position:static;width:100%;max-width:360px;height:auto;image-rendering:pixelated"></canvas><small id="siteWhere"></small><p id="siteText"></p><div id="siteLegend"><b style="color:#087d5e">Green hits</b> · <b style="color:#b6385d">Red false alarms</b> · <b style="color:#674ec6">Purple misses</b></div></details>'
+let outcomePhoto=false
+function studyCards(){
+ const a=proof.study,d=a.district,s=a.seasonal,n=d.candidate
+ const ap=v=>v.ap.toFixed(3)
+ const rows=(obj,fn)=>Object.entries(obj).map(([y,r])=>fn(y==='2026'?'2026*':y,r)).join('')
+ const heading=(title,html)=>'<div class="card"><h2>'+title+'</h2>'+html+'</div>'
+ const selected=d.passed?'New ranking passed the comparison.':'Kept the existing ranking. The challenger failed at least one check.'
+ const cmp=proof.comparison
+ const pair=(r,f)=>f(r[cmp.name])+' / '+f(r.XGBoost)
+ const neuralCard=heading('Deep learning comparison','<p>Spatial GRU learns neighbourhood changes over three years. Predict uses XGBoost.</p>'+row('Correct flags at 10%','GRU / XGBoost')+rows(cmp.years,(y,r)=>row(y,pair(r,v=>cost(v.budget[10].precision))))+'<details><summary>Unseen blocks</summary><p>Average precision on locations excluded from both training runs.</p>'+rows(cmp.spatial,(y,r)=>row(y,pair(r,ap)))+'</details><small>* January to November. Both methods use the same 30 m evaluation cells.</small><button onclick="go(5);selectRank(&quot;network&quot;)">Inspect GRU errors</button>')
+ const test=heading('District test | 30 m','<p>'+selected+'</p>'+row('2021–24','Mean average precision')+Object.entries(d.mean).map(([k,v])=>row(k,v.toFixed(3))).join('')+'<p>Correct flags at 10% coverage</p>'+row('Year',n+' / existing')+rows(d.years,(y,r)=>row(y,cost(r[n].budget[10].precision)+' / '+cost(r.Existing.budget[10].precision)))+'<details><summary>Unseen blocks</summary><p>Average precision on buffered blocks omitted from training. Higher is better.</p>'+row('Year',n+' / simple')+rows(d.spatial,(y,r)=>row(y,ap(r[n])+' / '+ap(r.Simple)))+'</details><small>* Through November. Historical comparisons reuse previously examined years.</small>')
+ const pilot=heading('Seasonal pilot | 10 m','<p>11 training sites and 4 separate test sites. These scores apply only to those test sites.</p>'+pilotUI+row('Year','Simple / LightGBM / ConvLSTM')+rows(s.years,(y,r)=>row(y,[r.Simple,r.LightGBM,r.ConvLSTM].map(ap).join(' / ')))+'<small>Average precision measures how well new built-up cells rank ahead of others. Higher is better.</small><details><summary>Second source check</summary><p>Mean change in Open Buildings score, 2021–23</p>'+row('Newly built-up',s.crosscheck.changed.toFixed(3))+row('Stayed non-built',s.crosscheck.stable.toFixed(3))+'<p>Both products use Sentinel-2. This comparison cannot independently confirm construction.</p></details>')
+ const radar=a.radar
+ const check=heading('Independent radar check','<p>Median change in Sentinel-1 radar return across 15 sites, January–April 2023 to January–April 2025.</p>'+row('Newly built-up',radar.new.toFixed(2)+' dB')+row('Stayed non-built',radar.stable.toFixed(2)+' dB')+'<small>Radar also responds to moisture and surface texture. This checks the labels in aggregate and cannot verify individual buildings.</small>')
+ const geo=heading('Where were flags correct?','<p>2025 replay at 10% district coverage. Each region is a quarter of the map, clipped to the district.</p>'+Object.entries(a.regions).map(([k,v])=>row(k,v.flags?cost(v.hits/v.flags):'No flags')).join('')+'<small>Choose Check predictions to inspect individual mistakes.</small>')
+ const bands=heading('How often did land change?','<p>Observed changes within each rank group. These are historic rates, not promises about individual plots.</p>'+row('Rank','2021–24 / 2025 / 2026*')+a.bands.map(b=>row(b.name,b.rate.map(cost).join(' / '))).join('')+'<p>'+ (a.calibrated?'All groups stayed within 5 percentage points in both later checks.':'Rates shifted by more than 5 percentage points. Individual probabilities are withheld.')+'</p><small>Sources include © OpenStreetMap contributors (ODbL), SRTM, WorldPop 2015, NOAA VIIRS, Dynamic World and Google Open Buildings Temporal.</small>')
+ $('analytics').querySelector('.cards').insertAdjacentHTML('beforeend',neuralCard+test+pilot+geo+bands+check)
+}
+function photoControl(){
+ if(mode!==5||!backdrop||!baseYearImage)return ''
+ return '<button id="dateSwap" onclick="outcomePhoto=!outcomePhoto;auditView()">'+(outcomePhoto?'Show starting year':'Show outcome year')+'</button>'
+}
+
+
+function evidenceStats(){
+ let tests=Object.values(proof.tests)
+ const chart=Object.entries(proof.observed),mx=Math.max(...chart.map(v=>v[1]))
+ $('analytics').innerHTML='<div class="tag">Bengaluru Urban District</div><h1>How well does the forecast work?</h1><div class="cards"><div class="card"><h2>Correct flags at 10% coverage</h2><p>Each test uses only data available two years earlier.</p>'+row('Test year','Model / baseline')+tests.map(v=>row(''+(v.origin+2)+(v.origin===2024?' · Jan–Nov':''),cost(v.models[proof.winner].budget[10].precision)+' / '+cost(v.models[0].budget[10].precision))).join('')+'<button onclick="go(5)">Inspect errors on the map</button><h2>Selected model</h2><b>'+proof.model+'</b><p>Average precision over 2021–24</p>'+proof.names.map((v,i)=>row(v,proof.meanAP[i].toFixed(3))).join('')+'<small>2025 and partial 2026 were used to check the selection. Historical results do not guarantee future accuracy.</small></div><div class="card"><h2>Built-up area · km²</h2>'+chart.map(([yr,v])=>'<div class="bar">'+yr+'<i style="width:'+v/mx*100+'%"></i><b>'+fmt(v)+'</b></div>').join('')+'<small>Dynamic World classifications on a common area. 2015 has partial coverage.</small></div><div class="card"><h2>Newly built-up area · km²</h2>'+row('Target','Estimated / observed')+tests.map(t=>row(''+(t.origin+2)+(t.origin===2024?'*':''),fmt(t.models[proof.winner].area)+' / '+fmt(t.observedArea))).join('')+'<small>* Jan–Nov 2026. Gross additions exclude land that changed back to non-built.</small></div><div class="card"><h2>Forecast limits</h2><p>The 2027 forecast starts in 2025. The 2026 imagery and partial labels are shown separately.</p><p>Area estimates are withheld unless they beat the historical average and stay within 20% of observed additions on both later tests.</p><p>Satellite colours vary by season. Scores do not include planning approvals or future infrastructure decisions.</p></div></div>'
+ studyCards()
+}
+const priorGo=go,priorUpdate=update,priorToggle=togglePrediction,priorPanel=panel,priorChoose=choose
+function exitEvidence(){
+ outcomePhoto=false
+ if(isReview()){layers=[];ctx.clearRect(0,0,map.width,map.height)}
+ stampAudit++;$('auditTools').hidden=true;$('play').hidden=false;$('play').disabled=false;$('status').hidden=true
+ decoded=null;baseYearImage=null;reference=false;neural=false
+}
+go=function(i){
+ exitEvidence()
+ if(i!==2&&i!==5){priorGo(i);if(i===3)evidenceStats();return}
+ stopMovie();stopPlay();stamp++;forecastRequest++;cached.clear();forecastPhoto=null;point=box=null
+ $('main').classList.remove('photomode');$('area').hidden=false;$('main').hidden=false;$('analytics').hidden=true
+ mode=i;y=6;layers=[];setMeasure(false);highlight();$('info').scrollTop=0;fit();auditView()
+}
+panel=function(){if(isReview()){if(decoded)evidencePanel();return}priorPanel()}
+togglePrediction=function(){if(isReview()){backdrop=!backdrop;auditView();return}priorToggle()}
+choose=function(i){if(i===6)return go(2);priorChoose(i)}
+update=function(){
+ if(isReview())return auditView()
+ priorUpdate()
+ if(mode===1){
+ $('from').options[6].disabled=true;$('to').options[6].disabled=true
+ $('years').lastElementChild.hidden=true;let note=$('legend').querySelector('small');if(note)note.remove()
+ }
+}
+function attachAudit(){
+ const nav=$('nav'),check=document.createElement('button')
+ check.dataset.tab=5;check.textContent='Check predictions';check.onclick=()=>go(5);nav.insertBefore(check,nav.lastChild)
+ $('layer').insertAdjacentHTML('afterend','<span hidden id="auditTools"><select id="coverage" aria-label="Share to flag" onchange="switchBudget(this.value)">'+[1,5,10,20].map(v=>option(v,'Top '+v+'%')).join('')+'</select> <select id="method" aria-label="Ranking method" onchange="selectRank(this.value)"><option value="model">XGBoost</option><option value="network">Spatial GRU</option><option value="base">Simple baseline</option></select></span>')
+}
+
 async function init(){
  let im=await image(D.grid);W=im.width;H=im.height
  function read(im){let c=surface().getContext('2d');c.drawImage(im,0,0);return c.getImageData(0,0,W,H).data}
@@ -339,7 +515,7 @@ async function init(){
  for(let i=0;i<pixels.length;i+=4)d.data[i+3]=pixels[i+1]?255:0
  c.putImageData(d,0,0)
  historyAreas=Y.slice(0,6).map((v,i)=>totals(0,i).right)
- fit();events();photoEvents();analytics();await openPhotos()
+ fit();events();photoEvents();attachAudit();evidenceStats();await openPhotos()
  document.body.dataset.ready='yes'
 }
 if(window.parent!==window){

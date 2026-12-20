@@ -1,10 +1,8 @@
-> **Updated 2027 prediction view**
+> **2027 outlook | XGBoost**
 >
-> Predict opens a two-year ranking of potential new built-up areas from the 2025 baseline. Orange marks the highest-ranked tenth of non-built cells. This is a fixed inspection area, not an estimate of citywide expansion. The 10 m satellite imagery provides context for 30 m analysis.
+> Open dashboard/UrbanScope.html with its viewer folder intact or run `streamlit run dashboard/app.py`. Predict ranks 30 m cells from 2025. Choose Check predictions to see mistakes or Analytics for the separate 10 m seasonal pilot. The top 10% captured about half of new classifications in the latest replays.
 >
-> See the [validation results and reproduction steps](outputs/growth_risk/VALIDATION.md). The ConvLSTM statistics, forecast totals and cutoffs below refer to the legacy model. Its overall classification accuracy does not measure how well it predicts new development.
->
-> Launch with `streamlit run dashboard/app.py` from the project root, or open `dashboard/UrbanScope.html` with the adjacent `viewer` folder intact.
+> [Current forecast, benchmark and reproduction instructions](dashboard/FORECAST.md). The earlier model results and forecast totals below are historical experiments.
 
 # URBAN SCOPE: Bengaluru Urban Growth Detection & Prediction
 

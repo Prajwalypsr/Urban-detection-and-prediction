@@ -93,7 +93,8 @@ def build():
     sectors=list(csv.DictReader((P/'analysis/spatial_quadrant_growth_analysis.csv').open(encoding='utf-8-sig')))
     data=dict(audit=audit,features='past Dynamic World scores, nearby development and Landsat surface reflectance',grid=encode(Image.fromarray(rgb)),places=points,frames=frames,
               sectors=[[r['quadrant'],float(r['net_historical_expansion_km2'])] for r in sectors])
-    return (HERE/'atlas.html').read_text(encoding='utf-8').replace('/*DATA*/',json.dumps(data).replace('<',r'\u003c'))
+    from publish_review import evidence
+    return (HERE/'atlas.html').read_text(encoding='utf-8').replace('/*EVIDENCE*/',evidence()).replace('/*DATA*/',json.dumps(data).replace('<',r'\u003c'))
 
 if __name__=='__main__':
     html=build()

@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\PYPSR\AppData\Local\Temp\urban-prithvi-env\Lib\site-packages\huggingface_hub\file_download.py:153: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\PYPSR\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\PYPSR\AppData\Local\Temp\urban-prithvi-env\Lib\site-packages\huggingface_hub\file_download.py:153: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\PYPSR\.cache\huggingface\hub\models--ibm-nasa-geospatial--Prithvi-EO-2.0-100M-TL. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Encoded 1040_360.tif
+Encoded 1280_1560.tif
+Encoded 1280_800.tif
+Encoded 1380_640.tif
+Encoded 1420_1920.tif
+Encoded 1500_440.tif
+Encoded 1620_1200.tif
+Encoded 200_1320.tif
+Encoded 280_720.tif
+Encoded 400_280.tif
+Encoded 580_1200.tif
+Encoded 580_520.tif
+Encoded 660_120.tif
+Encoded 860_1880.tif
+Encoded 920_1160.tif
+2023 Spectral only AP 0.2828 P10 0.2143
+2023 Prithvi + spectral AP 0.2404 P10 0.1941
+2024 Spectral only AP 0.279 P10 0.2218
+2024 Prithvi + spectral AP 0.3352 P10 0.2291
+2025 Spectral only AP 0.1801 P10 0.1567
+2025 Prithvi + spectral AP 0.1624 P10 0.1698
+2026 Spectral only AP 0.208 P10 0.1224
+2026 Prithvi + spectral AP 0.1796 P10 0.1354
+Complete
